@@ -1,4 +1,3 @@
-__TOC__
 ==Preface==
 Before beginning this tutorial it is assumed that you have installed the ShotgunORM into a folder located on your Python path so it can be imported for the purposes of this tutorial.
 
@@ -10,20 +9,20 @@ In this tutorial you will learn how to do the following.
 * Connect to a Shotgun database
 * Query Entities
 * Return a fields value
-* Change a fields value and revert the modification.
 * Change a fields value and commit the new value to Shotgun
+* Change a fields value and revert the modification
 * Create a new Entity and commit it to Shotgun
+* Clone a Entity
 
 ==Making a connection to Shotgun==
 ===Shotgun connection object===
-Connections to the Shotgun database are created with the SgConnection class. [[tmp|(more info)]]
+Connections to the Shotgun database are created with the [[SgConnection]] class.
 
 The SgConnection class represents a single login, key, and url connection to a Shotgun database. Most facilities provide Shotgun API access keys on a per tool basis, in those situations you would have a SgConnection per login/key pair.
 
-SgConnection's are singleton objects thus if you create multiple SgConnection's with the same login/key/url combination the same SgConnection will be returned instead of separate instances.
+SgConnections are singleton objects thus if you create multiple SgConnections with the same login/key/url combination the same SgConnection will be returned instead of separate instances.
 
-===Example code:===
-<pre>
+```python
 import ShotgunORM
 
 SERVER_URL = 'https://leetstudios.shotgunstudio.com'
@@ -31,43 +30,412 @@ SCRIPT_LOGIN = 'uber_script'
 SCRIPT_KEY = '83691fad714add3909d095242af56952407689b4'
 
 connection = ShotgunORM.SgConnection(SERVER_URL, SCRIPT_LOGIN, SCRIPT_KEY)
-</pre>
+```
 
 After running the above code you now have a connection to your Shotgun database represented by the variable connection.
 
-==Querying Entities from Shotgun==
-===Search syntax===
-The ShotgunORM supports two seperate methods for searching the Shotgun database.
+===Connection session object===
+The ShotgunORM slightly differs from the official Python API in that you do not communicate directly with your Shotgun database through the connection object.  Communicating with your Shotgun database in the ORM is done through a [[SgSession]] object.
 
-The first method is that of the official Python API and the second is a custom ORM method.  Below you will see two examples of each search method.
-====Shotgun API method====
-<pre>
+Sessions can be thought of as a localized scope that can be cached so duplicate calls to Shotgun are not incurred.  Sessions need not persist for the entire life of your code either.  They can be created and left to fall out of scope as needed.
+
+To create a session you tell the SgConnection to create one.
+
+```python
 import ShotgunORM
 
-SERVER_LOGIN = 'uber_script'
-SERVER_KEY = '83691fad714add3909d095242af56952407689b4'
 SERVER_URL = 'https://leetstudios.shotgunstudio.com'
+SCRIPT_LOGIN = 'uber_script'
+SCRIPT_KEY = '83691fad714add3909d095242af56952407689b4'
 
-connection = ShotgunORM.SgConnection(SERVER_LOGIN, SERVER_KEY, SERVER_URL)
+connection = ShotgunORM.SgConnection(SERVER_URL, SCRIPT_LOGIN, SCRIPT_KEY)
 
-someRandomAsset = connection.findOne('Asset', [ ['id', 'is_not', 420] ])
-</pre>
+# Un-cached session
+session = connection.session()
+
+# Cached session
+session = connection.session(entitiesPersist=True)
+```
+
+
+==Querying Entities from Shotgun==
+===Search syntax===
+The ShotgunORM supports two distinct methods for searching the Shotgun database.  All queries to the database are handled by the connection's session objects.
+
+====Shotgun API method====
+The official Shotgun Software Python API search method is supported by the ShotgunORM.
+
+Searches are ran by calling the [[SgSession.find()]] or [[SgSession.findOne()]] functions and specifiying an Entity type followed by a nested list of search parameters.
+
+```python
+import ShotgunORM
+
+SERVER_URL = 'https://leetstudios.shotgunstudio.com'
+SCRIPT_LOGIN = 'uber_script'
+SCRIPT_KEY = '83691fad714add3909d095242af56952407689b4'
+
+connection = ShotgunORM.SgConnection(SERVER_URL, SCRIPT_LOGIN, SCRIPT_KEY)
+session = connection.session()
+
+someRandomAsset = session.findOne('Asset', [ ['id', 'is_not', 420] ])
+```
 
 <blockquote>
 '''Info:'''
-For more information on the official Shotgun Software Python API search syntax please visit the following [https://github.com/shotgunsoftware/python-api/wiki/Reference%3A-Filter-Syntax link].
+For more information on the official Shotgun Software Python API search syntax refer to [https://github.com/shotgunsoftware/python-api/wiki/Reference%3A-Filter-Syntax Reference: Filter Syntax].
 </blockquote>
 
 ====ShotgunORM method====
-<pre>
+The ShogunORM methods for searching [[SgSession.search()]] and [[SgSession.searchOne()]] while similiar to the official API differ in there search filters parameter.
+
+The search filters parameter for the ShotgunORM is an expression string instead of a nested list of search parameters like in the official API method.  Using a search string is more readable then the nested list method and supports joins in a more user friendly manor.
+
+```python
 import ShotgunORM
 
-SERVER_LOGIN = 'uber_script'
-SERVER_KEY = '83691fad714add3909d095242af56952407689b4'
 SERVER_URL = 'https://leetstudios.shotgunstudio.com'
+SCRIPT_LOGIN = 'uber_script'
+SCRIPT_KEY = '83691fad714add3909d095242af56952407689b4'
 
-connection = ShotgunORM.SgConnection(SERVER_LOGIN, SERVER_KEY, SERVER_URL)
+connection = ShotgunORM.SgConnection(SERVER_URL, SCRIPT_LOGIN, SCRIPT_KEY)
+session = connection.session()
 
-someRandomAsset = connection.searchOne('Asset', 'id != 420')
-</pre>
+someRandomAsset = session.searchOne('Asset', 'id != 420')
+```
+
+<blockquote>
+'''Info:'''
+For more information on the ShotgunORM search syntax refer to the ShotgunORM [[API documentation]].
+</blockquote>
+
+==Interacting with an Entity==
+Once a search has successfully returned results from Shotgun its time to interact with the data.
+
 ===Entity object===
+Entities from Shotgun are represented by [[SgEntity]] objects.  Entities have an id and contain all the fields of the Shotgun Entity as [[SgField]] objects.
+
+```python
+import ShotgunORM
+
+SERVER_URL = 'https://leetstudios.shotgunstudio.com'
+SCRIPT_LOGIN = 'uber_script'
+SCRIPT_KEY = '83691fad714add3909d095242af56952407689b4'
+
+connection = ShotgunORM.SgConnection(SERVER_URL, SCRIPT_LOGIN, SCRIPT_KEY)
+session = connection.session()
+
+someRandomAsset = session.findOne('Asset', [])
+
+print someRandomAsset
+
+result: <Shotgun.Project.Asset(id:1337)>
+```
+
+<blockquote>
+'''Info:'''<p>
+The repr for SgEntity objects displays wether the Entity is specific to a project or is a global Entity.  When the repr string begings with "Shotgun.Project." you know the Entity is specific to a project.  When it only begins with "Shotgun." its a global Entity.</p>
+</blockquote>
+
+===Fields===
+
+====Field object====
+Entity fields are represented by the [[SgField]] class.  In most casses you do not directly interact with the field object itself but instead query and set its value by accessing it as a property on the Entity object.
+
+To retrieve the field obj for an Entity's field you call the [[SgEntity.field()]] function and specifiy the fields name.
+
+```python
+import ShotgunORM
+
+SERVER_URL = 'https://leetstudios.shotgunstudio.com'
+SCRIPT_LOGIN = 'uber_script'
+SCRIPT_KEY = '83691fad714add3909d095242af56952407689b4'
+
+connection = ShotgunORM.SgConnection(SERVER_URL, SCRIPT_LOGIN, SCRIPT_KEY)
+session = connection.session()
+
+someRandomAsset = connection.findOne('Asset', [])
+
+print someRandomAsset.field('code').label()
+
+result: 'Asset Name'
+```
+
+It is also possible to retrieve all the field objects of an Entity by calling its [[SgEntity.fields()]] function.
+
+```python
+import ShotgunORM
+
+SERVER_URL = 'https://leetstudios.shotgunstudio.com'
+SCRIPT_LOGIN = 'uber_script'
+SCRIPT_KEY = '83691fad714add3909d095242af56952407689b4'
+
+connection = ShotgunORM.SgConnection(SERVER_URL, SCRIPT_LOGIN, SCRIPT_KEY)
+session = connection.session()
+
+someRandomAsset = connection.findOne('Asset', [])
+
+fields = someRandomAsset.fields()
+```
+
+====Retrieving the value of a field====
+To retrieve the value of a field you can either query the Entity object for a property with the same name as the field or by getting the field object and calling its [[SgField.value()]] function.
+
+```python
+import ShotgunORM
+
+SERVER_URL = 'https://leetstudios.shotgunstudio.com'
+SCRIPT_LOGIN = 'uber_script'
+SCRIPT_KEY = '83691fad714add3909d095242af56952407689b4'
+
+connection = ShotgunORM.SgConnection(SERVER_URL, SCRIPT_LOGIN, SCRIPT_KEY)
+session = connection.session()
+
+someRandomAsset = session.findOne('Asset', [])
+
+# Accessing the field value as a property on the SgEntity.
+assetCode = someRandomAsset.code
+assetId = someRandomAsset.id
+
+# Accessing the field value by treating the SgEntity like a dict.
+assetCode = someRandomAsset['code']
+assetId = someRandomAsset['id']
+
+# Accessing the field value from the field object.
+assetCode = someRandomAsset.field('code').value()
+assetId = someRandomAsset.field('id').value()
+
+# Walk the Assets project field to get the name of the project.
+assetProjectName = someRandomAsset.project.name
+
+# In dict form walk the Assets project field to get the name of the project.
+assetProjectName = someRandomAsset['project']['name']
+
+# The walk example but in long form.
+projectEntity = someRandomAsset.project
+assetProjectName = projectEntity.name
+```
+
+To retrieve multiple field values at once you call the [[SgEntity.fieldValues()]] function and pass it a list of field names.  The result will be a dict with the keys being the name of the field and the values the fields value
+
+```python
+import ShotgunORM
+
+SERVER_URL = 'https://leetstudios.shotgunstudio.com'
+SCRIPT_LOGIN = 'uber_script'
+SCRIPT_KEY = '83691fad714add3909d095242af56952407689b4'
+
+connection = ShotgunORM.SgConnection(SERVER_URL, SCRIPT_LOGIN, SCRIPT_KEY)
+session = connection.session()
+
+someRandomAsset = session.findOne('Asset', [])
+
+# Get a range of field values.
+values = someRandomAsset.fieldValues(['code', 'project', 'created_by'])
+
+print values
+
+result: {
+          'code': 'Uber_Asset',
+          'project': <Shotgun.Project(id:65)>,
+          'created_by': <Shotgun.HumanUser(id:534)>
+        }
+```
+
+====Modifying the value of a field====
+To modify the value of a field you can either set the value of the Entities property that has the same name as the field or by getting the field object and calling its [[SgField.setValue()]] function.
+
+```python
+import ShotgunORM
+
+SERVER_URL = 'https://leetstudios.shotgunstudio.com'
+SCRIPT_LOGIN = 'uber_script'
+SCRIPT_KEY = '83691fad714add3909d095242af56952407689b4'
+
+connection = ShotgunORM.SgConnection(SERVER_URL, SCRIPT_LOGIN, SCRIPT_KEY)
+session = connection.session()
+
+someRandomAsset = connection.findOne('Asset', [])
+
+# Set the description field to a new value.
+someRandomAsset.description = 'super awesome new description!'
+
+print someRandomAsset.description
+
+result: 'super awesome new description'
+
+# Set the description field to a new value with the field object.
+someRandomAsset.field('description').setValue('way better description')
+
+print someRandomAsset.description
+
+result: 'way better description'
+```
+
+===Commiting modifications===
+When a field is modified the change is only represented locally, the Shotgun database does not yet reflect the new modification.  To make the modification permanent you must commit the change.
+
+Commits for Entities can be achieved in one of two ways.  The first method invloves invoking the [[SgEntity.commit()]] function and the second is by passing the Entity to your sessions [[SgSession.batch()]] function.
+
+```python
+import ShotgunORM
+
+SERVER_URL = 'https://leetstudios.shotgunstudio.com'
+SCRIPT_LOGIN = 'uber_script'
+SCRIPT_KEY = '83691fad714add3909d095242af56952407689b4'
+
+connection = ShotgunORM.SgConnection(SERVER_URL, SCRIPT_LOGIN, SCRIPT_KEY)
+session = connection.session()
+
+someRandomAsset = connection.findOne('Asset', [])
+
+# Set the description field to a new value.
+someRandomAsset.description = 'super awesome new description!'
+
+# Commit the change using the Entity.
+someRandomAsset.commit()
+
+# Set the description field to a new value.
+someRandomAsset.description = 'way better description'
+
+# Commit the change in a batch call with the session.
+session.batch([someRandomAsset])
+```
+
+You may have noticed that the session does not require you to formulate a batch blob.  The ShotgunORM strictly deals with SgEntity objects and there is not need to manually build the Shotgun dictionary for a batch call.
+
+If you would like the raw Shotgun formatted batch blob of the Entity you can call the [[SgEntity.toBatchFieldData()]] function.
+
+<blockquote>
+'''Tip:'''
+You can specify a specific range of fields to commit by passing a list of field names to the <i>SgEntity.commit()</i> function
+</blockquote>
+
+===Reverting modifications===
+Reverting un-commited field changes to Entities is achieved by calling the [[SgEntity.revert()]] function.
+
+```python
+import ShotgunORM
+
+SERVER_URL = 'https://leetstudios.shotgunstudio.com'
+SCRIPT_LOGIN = 'uber_script'
+SCRIPT_KEY = '83691fad714add3909d095242af56952407689b4'
+
+connection = ShotgunORM.SgConnection(SERVER_URL, SCRIPT_LOGIN, SCRIPT_KEY)
+session = connection.session()
+
+someRandomAsset = connection.findOne('Asset', [])
+
+# Set the description field to a new value.
+someRandomAsset.description = 'super awesome new description!'
+
+# Revert all field modifications.
+someRandomAsset.revert()
+
+print someRandomAsset.description
+
+result: 'original value'
+```
+
+<blockquote>
+'''Tip:'''
+You can specify a specific range of fields to revert by passing a list of field names to the <i>SgEntity.revert()</i> function
+</blockquote>
+
+===Syncing with Shotgun===
+To bring an Entity and all its field values up to date with Shotgun you call its [[SgEntity.sync()]] function.
+
+Calling sync invalidates any previously pulled field values however it should be noted that fields which contain un-commited modifications are left un-touched.
+
+```python
+import ShotgunORM
+
+SERVER_URL = 'https://leetstudios.shotgunstudio.com'
+SCRIPT_LOGIN = 'uber_script'
+SCRIPT_KEY = '83691fad714add3909d095242af56952407689b4'
+
+connection = ShotgunORM.SgConnection(SERVER_URL, SCRIPT_LOGIN, SCRIPT_KEY)
+session = connection.session()
+
+someRandomAsset = connection.findOne('Asset', [])
+
+print someRandomAsset.description
+
+result: 'blah blah blah'
+
+# Sync the Entity something may have changed.
+someRandomAsset.sync()
+
+print someRandomAsset.description
+
+result: 'Bob was here!'
+```
+
+==Creating new Entities==
+===Creating a new Entity===
+New Entities are created by calling the sessions [[SgSession.create()]] function.
+
+The sessions create function is very similar to the official Shotgun Python API with the one major difference being that newly created Entities are not immediately created in Shotgun.  It is up to the developer to run <i>SgEntity.commit()</i> on the returned Entity.
+
+In cases where you want to create a new Entity and immediately have it reflected in Shotgun the argument <i>"sgCommit=True"</i> can be passed to the create function.  This will create a new Entity and imediately commit it to the Shotgun database.
+
+```python
+import ShotgunORM
+
+SERVER_URL = 'https://leetstudios.shotgunstudio.com'
+SCRIPT_LOGIN = 'uber_script'
+SCRIPT_KEY = '83691fad714add3909d095242af56952407689b4'
+
+connection = ShotgunORM.SgConnection(SERVER_URL, SCRIPT_LOGIN, SCRIPT_KEY)
+session = connection.session()
+
+assetData = {
+  'code': 'All_Your_Base',
+  'description': 'Asset for set up the bomb'
+}
+
+# Create a new Asset Entity.
+newAsset1 = session.create('Asset', assetData)
+
+# Commit the Asset to Shotgun.
+newAsset1.commit()
+
+assetData2 = {
+  'code': 'Gun_BFG',
+  'description': 'For noobs'
+}
+
+# Create a new Asset and have it immediately commited to Shotgun.
+newAsset2 = session.create('Asset', assetData2, sgCommit=True)
+```
+
+===Cloning an Entity===
+Creating new Entities and pre-filling field values with the values of another like-type Entity is called cloning.  To create a clone of an Entity you call its [[SgEntity.clone()]] function.
+
+Cloning is beneficial when you are going to be creating a number of Entities that will share the same data for a number of fields.  This functionality is great for automation scripts.
+
+```python
+import ShotgunORM
+
+SERVER_URL = 'https://leetstudios.shotgunstudio.com'
+SCRIPT_LOGIN = 'uber_script'
+SCRIPT_KEY = '83691fad714add3909d095242af56952407689b4'
+
+connection = ShotgunORM.SgConnection(SERVER_URL, SCRIPT_LOGIN, SCRIPT_KEY)
+session = connection.session()
+
+someRandomAsset = sg.findOne('Asset', [])
+
+cloneFields = ['project', 'sg_asset_type', 'sequence']
+
+# Create 4 clones that will inherit the project, asset type, and sequence field from the Asset.
+newEntities = someRandomAsset.clone(inheritFields=cloneFields, numberOfEntities=4)
+
+print newEntities
+
+result : [
+  <Shotgun.Project.Asset(id:-1)>,
+  <Shotgun.Project.Asset(id:-1)>,
+  <Shotgun.Project.Asset(id:-1)>,
+  <Shotgun.Project.Asset(id:-1)>,
+]
+```
