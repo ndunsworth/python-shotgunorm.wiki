@@ -1,0 +1,73 @@
+__TOC__
+==Preface==
+Before beginning this tutorial it is assumed that you have installed the ShotgunORM into a folder located on your Python path so it can be imported for the purposes of this tutorial.
+
+==Introduction==
+This brief tutorial will get you up and running with the ShotgunORM.
+
+In this tutorial you will learn how to do the following.
+
+* Connect to a Shotgun database
+* Query Entities
+* Return a fields value
+* Change a fields value and revert the modification.
+* Change a fields value and commit the new value to Shotgun
+* Create a new Entity and commit it to Shotgun
+
+==Making a connection to Shotgun==
+===Shotgun connection object===
+Connections to the Shotgun database are created with the SgConnection class. [[tmp|(more info)]]
+
+The SgConnection class represents a single login, key, and url connection to a Shotgun database. Most facilities provide Shotgun API access keys on a per tool basis, in those situations you would have a SgConnection per login/key pair.
+
+SgConnection's are singleton objects thus if you create multiple SgConnection's with the same login/key/url combination the same SgConnection will be returned instead of separate instances.
+
+===Example code:===
+<pre>
+import ShotgunORM
+
+SERVER_URL = 'https://leetstudios.shotgunstudio.com'
+SCRIPT_LOGIN = 'uber_script'
+SCRIPT_KEY = '83691fad714add3909d095242af56952407689b4'
+
+connection = ShotgunORM.SgConnection(SERVER_URL, SCRIPT_LOGIN, SCRIPT_KEY)
+</pre>
+
+After running the above code you now have a connection to your Shotgun database represented by the variable connection.
+
+==Querying Entities from Shotgun==
+===Search syntax===
+The ShotgunORM supports two seperate methods for searching the Shotgun database.
+
+The first method is that of the official Python API and the second is a custom ORM method.  Below you will see two examples of each search method.
+====Shotgun API method====
+<pre>
+import ShotgunORM
+
+SERVER_LOGIN = 'uber_script'
+SERVER_KEY = '83691fad714add3909d095242af56952407689b4'
+SERVER_URL = 'https://leetstudios.shotgunstudio.com'
+
+connection = ShotgunORM.SgConnection(SERVER_LOGIN, SERVER_KEY, SERVER_URL)
+
+someRandomAsset = connection.findOne('Asset', [ ['id', 'is_not', 420] ])
+</pre>
+
+<blockquote>
+'''Info:'''
+For more information on the official Shotgun Software Python API search syntax please visit the following [https://github.com/shotgunsoftware/python-api/wiki/Reference%3A-Filter-Syntax link].
+</blockquote>
+
+====ShotgunORM method====
+<pre>
+import ShotgunORM
+
+SERVER_LOGIN = 'uber_script'
+SERVER_KEY = '83691fad714add3909d095242af56952407689b4'
+SERVER_URL = 'https://leetstudios.shotgunstudio.com'
+
+connection = ShotgunORM.SgConnection(SERVER_LOGIN, SERVER_KEY, SERVER_URL)
+
+someRandomAsset = connection.searchOne('Asset', 'id != 420')
+</pre>
+===Entity object===
