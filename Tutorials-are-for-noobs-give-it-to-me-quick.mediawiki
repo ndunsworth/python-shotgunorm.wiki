@@ -1,0 +1,57 @@
+No responsibility shall be implied if you should happen to really be a noob and hose your Shotgun database.
+
+==Connecting to Shotgun==
+Connections are made with the SgConnection class.
+
+```python
+connection = ShotgunORM.SgConnection(URL, LOGIN, KEY)
+```
+
+==Create a session from the connection==
+Sessions are what you use to communicate with the Shotgun database.
+
+```python
+session = connection.session()
+```
+
+==Querying Entities==
+Entities are represented by the SgEntity class.
+
+```python
+randomAsset = session.findOne('Asset', [])
+```
+
+==Getting a fields value and setting a fields value==
+Fields are represented by the SgEntityField class. You access fields as properties on the SgEntity class.
+
+```python
+# Get field values.
+assetsCode = randomAsset.code
+assetsId = randomAsset.id
+
+# Set field values.
+randomAsset.description = 'All your base are belong to us!'
+```
+
+==Commiting changes to Shotgun==
+When updating a field or multiple fields on an Entity the changes are not pushed to Shotgun. You must call the SgEntity.commit() function for the updates to be published to the Shotgun database.
+
+```python
+randomAsset.description = 'Capture zee objectives'
+
+randomAsset.commit()
+```
+
+==Reverting un-commited changes==
+You can revert un-commited changes for an Entity by calling its revert(...) function.
+
+```python
+randomAsset.description = 'LFM ICC pst experience and gear score, on LK'
+
+randomAsset.revert()
+
+randomAsset.description = 'idkfa'
+randomAsset.code = 'Imp'
+
+randomAsset.revert(['code'])
+```
