@@ -55,7 +55,7 @@ searchResult = session.searchOne(
 ```
 
 ==Logical operators==
-The ShotgunORM search functions use Shotguns logical operator search syntax to build complex search filters that are then queried to the Shotgun database.
+The ShotgunORM search functions use Shotguns logical operator search syntax to build complex search filters.
 
 ```python
 mySession.search(
