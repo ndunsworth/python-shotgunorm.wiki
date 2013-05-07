@@ -27,7 +27,7 @@ import ShotgunORM
 
 SERVER_URL = 'https://leetstudios.shotgunstudio.com'
 SCRIPT_LOGIN = 'uber_script'
-SCRIPT_KEY = '83691fad714add3909d095242af56952407689b4'
+SCRIPT_KEY = 'bf8522eb4fc16a2b5bdf5ae8fc235e8439f3eadb'
 
 connection = ShotgunORM.SgConnection(SERVER_URL, SCRIPT_LOGIN, SCRIPT_KEY)
 ```
@@ -46,7 +46,7 @@ import ShotgunORM
 
 SERVER_URL = 'https://leetstudios.shotgunstudio.com'
 SCRIPT_LOGIN = 'uber_script'
-SCRIPT_KEY = '83691fad714add3909d095242af56952407689b4'
+SCRIPT_KEY = 'bf8522eb4fc16a2b5bdf5ae8fc235e8439f3eadb'
 
 connection = ShotgunORM.SgConnection(SERVER_URL, SCRIPT_LOGIN, SCRIPT_KEY)
 
@@ -72,7 +72,7 @@ import ShotgunORM
 
 SERVER_URL = 'https://leetstudios.shotgunstudio.com'
 SCRIPT_LOGIN = 'uber_script'
-SCRIPT_KEY = '83691fad714add3909d095242af56952407689b4'
+SCRIPT_KEY = 'bf8522eb4fc16a2b5bdf5ae8fc235e8439f3eadb'
 
 connection = ShotgunORM.SgConnection(SERVER_URL, SCRIPT_LOGIN, SCRIPT_KEY)
 session = connection.session()
@@ -95,7 +95,7 @@ import ShotgunORM
 
 SERVER_URL = 'https://leetstudios.shotgunstudio.com'
 SCRIPT_LOGIN = 'uber_script'
-SCRIPT_KEY = '83691fad714add3909d095242af56952407689b4'
+SCRIPT_KEY = 'bf8522eb4fc16a2b5bdf5ae8fc235e8439f3eadb'
 
 connection = ShotgunORM.SgConnection(SERVER_URL, SCRIPT_LOGIN, SCRIPT_KEY)
 session = connection.session()
@@ -119,7 +119,7 @@ import ShotgunORM
 
 SERVER_URL = 'https://leetstudios.shotgunstudio.com'
 SCRIPT_LOGIN = 'uber_script'
-SCRIPT_KEY = '83691fad714add3909d095242af56952407689b4'
+SCRIPT_KEY = 'bf8522eb4fc16a2b5bdf5ae8fc235e8439f3eadb'
 
 connection = ShotgunORM.SgConnection(SERVER_URL, SCRIPT_LOGIN, SCRIPT_KEY)
 session = connection.session()
@@ -148,7 +148,7 @@ import ShotgunORM
 
 SERVER_URL = 'https://leetstudios.shotgunstudio.com'
 SCRIPT_LOGIN = 'uber_script'
-SCRIPT_KEY = '83691fad714add3909d095242af56952407689b4'
+SCRIPT_KEY = 'bf8522eb4fc16a2b5bdf5ae8fc235e8439f3eadb'
 
 connection = ShotgunORM.SgConnection(SERVER_URL, SCRIPT_LOGIN, SCRIPT_KEY)
 session = connection.session()
@@ -167,7 +167,7 @@ import ShotgunORM
 
 SERVER_URL = 'https://leetstudios.shotgunstudio.com'
 SCRIPT_LOGIN = 'uber_script'
-SCRIPT_KEY = '83691fad714add3909d095242af56952407689b4'
+SCRIPT_KEY = 'bf8522eb4fc16a2b5bdf5ae8fc235e8439f3eadb'
 
 connection = ShotgunORM.SgConnection(SERVER_URL, SCRIPT_LOGIN, SCRIPT_KEY)
 session = connection.session()
@@ -185,7 +185,7 @@ import ShotgunORM
 
 SERVER_URL = 'https://leetstudios.shotgunstudio.com'
 SCRIPT_LOGIN = 'uber_script'
-SCRIPT_KEY = '83691fad714add3909d095242af56952407689b4'
+SCRIPT_KEY = 'bf8522eb4fc16a2b5bdf5ae8fc235e8439f3eadb'
 
 connection = ShotgunORM.SgConnection(SERVER_URL, SCRIPT_LOGIN, SCRIPT_KEY)
 session = connection.session()
@@ -222,7 +222,7 @@ import ShotgunORM
 
 SERVER_URL = 'https://leetstudios.shotgunstudio.com'
 SCRIPT_LOGIN = 'uber_script'
-SCRIPT_KEY = '83691fad714add3909d095242af56952407689b4'
+SCRIPT_KEY = 'bf8522eb4fc16a2b5bdf5ae8fc235e8439f3eadb'
 
 connection = ShotgunORM.SgConnection(SERVER_URL, SCRIPT_LOGIN, SCRIPT_KEY)
 session = connection.session()
@@ -249,7 +249,7 @@ import ShotgunORM
 
 SERVER_URL = 'https://leetstudios.shotgunstudio.com'
 SCRIPT_LOGIN = 'uber_script'
-SCRIPT_KEY = '83691fad714add3909d095242af56952407689b4'
+SCRIPT_KEY = 'bf8522eb4fc16a2b5bdf5ae8fc235e8439f3eadb'
 
 connection = ShotgunORM.SgConnection(SERVER_URL, SCRIPT_LOGIN, SCRIPT_KEY)
 session = connection.session()
@@ -281,7 +281,7 @@ import ShotgunORM
 
 SERVER_URL = 'https://leetstudios.shotgunstudio.com'
 SCRIPT_LOGIN = 'uber_script'
-SCRIPT_KEY = '83691fad714add3909d095242af56952407689b4'
+SCRIPT_KEY = 'bf8522eb4fc16a2b5bdf5ae8fc235e8439f3eadb'
 
 connection = ShotgunORM.SgConnection(SERVER_URL, SCRIPT_LOGIN, SCRIPT_KEY)
 session = connection.session()
@@ -318,7 +318,7 @@ import ShotgunORM
 
 SERVER_URL = 'https://leetstudios.shotgunstudio.com'
 SCRIPT_LOGIN = 'uber_script'
-SCRIPT_KEY = '83691fad714add3909d095242af56952407689b4'
+SCRIPT_KEY = 'bf8522eb4fc16a2b5bdf5ae8fc235e8439f3eadb'
 
 connection = ShotgunORM.SgConnection(SERVER_URL, SCRIPT_LOGIN, SCRIPT_KEY)
 session = connection.session()
@@ -351,7 +351,7 @@ import ShotgunORM
 
 SERVER_URL = 'https://leetstudios.shotgunstudio.com'
 SCRIPT_LOGIN = 'uber_script'
-SCRIPT_KEY = '83691fad714add3909d095242af56952407689b4'
+SCRIPT_KEY = 'bf8522eb4fc16a2b5bdf5ae8fc235e8439f3eadb'
 
 connection = ShotgunORM.SgConnection(SERVER_URL, SCRIPT_LOGIN, SCRIPT_KEY)
 session = connection.session()
@@ -383,7 +383,7 @@ import ShotgunORM
 
 SERVER_URL = 'https://leetstudios.shotgunstudio.com'
 SCRIPT_LOGIN = 'uber_script'
-SCRIPT_KEY = '83691fad714add3909d095242af56952407689b4'
+SCRIPT_KEY = 'bf8522eb4fc16a2b5bdf5ae8fc235e8439f3eadb'
 
 connection = ShotgunORM.SgConnection(SERVER_URL, SCRIPT_LOGIN, SCRIPT_KEY)
 session = connection.session()
@@ -418,7 +418,7 @@ import ShotgunORM
 
 SERVER_URL = 'https://leetstudios.shotgunstudio.com'
 SCRIPT_LOGIN = 'uber_script'
-SCRIPT_KEY = '83691fad714add3909d095242af56952407689b4'
+SCRIPT_KEY = 'bf8522eb4fc16a2b5bdf5ae8fc235e8439f3eadb'
 
 connection = ShotgunORM.SgConnection(SERVER_URL, SCRIPT_LOGIN, SCRIPT_KEY)
 session = connection.session()
