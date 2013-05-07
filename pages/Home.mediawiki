@@ -1,6 +1,4 @@
-The ShotgunORM Python library is an object relational mapping package for Shotgun Software's Shotgun web database. It is meant as a replacement to the publicly available Python library provided by Shotgun Software.
-
-ShotgunORM represents Shotgun Entity types as Class objects that you can then access their fields as properties. Fields can be queried/set all by interacting with a Entity object. Entity fields that point to other Entities return an Entity object for that Shotgun Entity as opposed to the Shotgun formatted dictionaries in the base Shotgun API.
+The ShotgunORM Python library is an object relational mapping package for Shotgun Software's Shotgun web database. It is meant as a wrapper around the publicly available Python library provided by Shotgun Software.
 
 ==Dependencies==
 Required:
@@ -15,5 +13,6 @@ Install ShotgunORM directory into your Python path.
 * [[Tutorials are for noobs give it to me quick]]
 * [[Getting started tutorial]]
 * [[Advanced tutorial]]
+* [[Configuring the ShotgunORM library]]
 ===API===
 * [[Overview API documentation]] (For more in-depth API documention see the Epydoc files in the "./src/ShotgunORM/docs" directory)
