@@ -105,7 +105,7 @@ someRandomAsset = session.searchOne('Asset', 'id != 420')
 
 <blockquote>
 '''Info:'''
-For more information on the ShotgunORM search syntax refer to the ShotgunORM [[API documentation]].
+For more information on the ShotgunORM search syntax refer to the [[ShotgunORM search syntax]] wiki page.
 </blockquote>
 
 ==Interacting with an Entity==
