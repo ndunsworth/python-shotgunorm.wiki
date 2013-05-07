@@ -1,0 +1,282 @@
+==Introduction==
+This document describes the custom search syntax used by [[SgSession.search()]] and [[SgSession.searchOne()]]
+
+The following SgFields have the ability to be used in a search expression.
+* Checkbox
+* Color and Color2
+* Date and Date Time
+* Entity and Multi-Entity
+* Float and Int
+* Selection List
+* Tag List
+
+==find vs. search==
+Below is a comparison between the Shotgun Software Python API find method and the ShotgunORM search method.
+
+<b>Shotgun Software Python API</b>
+```python
+searchResult = Shotgun.findOne('Version', [['id', 'is', 777]])
+```
+
+<b>ShotgunORM search method</b>
+```python
+searchResult = session.searchOne('Version', 'id == 777')
+```
+
+The <i>SgSession.search()</i> and <i>SgSession.searchOne()</i> filters argument is an expression string instead of a nested list of data.
+
+The ShotgunORM automatically converts the expression string into a properly formated Shotgun filter for you.
+
+==Using arguments in a search string==
+Search strings can access a list of arguments by referencing "<i>argv[#]</i>".  To specify the values of argv you pass a list as the argument "<i>sgSearchArgs</i>" when calling <i>SgSession.search()</i> and <i>SgSession.searchOne()</i>.
+
+```python
+myArgs = ['comp', 777]
+
+searchResult = session.searchOne(
+  'Version',
+  'name.contains(argv[0]) and id !+ argv[1]',
+  sgSearchArgs=myArgs
+)
+```
+
+Search expressions are evaluated as Python code which makes it possible to include Python calls that get evaluated as part of the expression.
+
+```python
+data = {
+  'name': 'Bob Smith'
+}
+
+searchResult = session.searchOne(
+  'HumanUser',
+  'name == argv[0]["name"] and id != len(argv[0])',
+  sgSearchArgs = [data]
+)
+```
+
+==Logical operators==
+The ShotgunORM search functions use Shotguns logical operator search syntax to build complex search filters that are then queried to the Shotgun database.
+
+```python
+mySession.search(
+  'Asset',
+  '(id != 10 and code.contains("building")) or (id.between(100, 200) and code.contains("misc"))'
+)
+```
+
+The above Shotgun search will return any Asset Entity that matches the following conditions.
+* Does not have an ID of 10 and its code field contains "building"
+* ID is between 100 and 200 and its code field contains "misc"
+
+Here is what the search string looks like when expanded into a Shotgun formatted logical operator.
+
+```python
+{
+  'conditions': [
+    {
+      'conditions': [
+        {
+          'path': 'id',
+          'relation': 'is_not',
+          'values': [10]
+        },
+        {
+          'path': 'code',
+          'relation': 'contains',
+          'values': ['building']
+        }
+      ],
+      'logical_operator': 'and'
+    },
+    {
+      'conditions': [
+        {
+          'path': 'id',
+          'relation': 'between',
+          'values': [100, 200]
+        },
+        {
+          'path': 'code',
+          'relation': 'contains',
+          'values': ['misc']
+        }
+      ],
+      'logical_operator': 'and'
+    }
+  ],
+ 'logical_operator': 'or'
+}
+```
+
+==Field operator syntax==
+Replace the word "<i>field</i>" with the Shotgun api field name and replace "<i>value#</i>" with the comparison value.
+
+===Checkbox===
+{|
+!|Shotgun API Operator
+!|ORM Search Syntax
+|-
+| <nowiki>is</nowiki>
+| <nowiki>field == value</nowiki>
+|-
+| <nowiki>is_not</nowiki>
+| <nowiki>field != value</nowiki>
+|}
+
+===Color===
+{|
+!|Shotgun API Operator
+!|ORM Search Syntax
+|-
+| <nowiki>is</nowiki>
+| <nowiki>field == value</nowiki>
+|-
+| <nowiki>is_not</nowiki>
+| <nowiki>field != value</nowiki>
+|}
+
+===Date | Date Time===
+{|
+!|Shotgun API Operator
+!|ORM Search Syntax
+|-
+| <nowiki>is</nowiki>
+| <nowiki>field == value</nowiki>
+|-
+| <nowiki>is_not</nowiki>
+| <nowiki>field != value</nowiki>
+|-
+| <nowiki>less_than</nowiki>
+| <nowiki>field < value</nowiki>
+|-
+| <nowiki>greater_than</nowiki>
+| <nowiki>field > value</nowiki>
+|-
+| <nowiki>in</nowiki>
+| <nowiki>field in value</nowiki>
+|-
+| <nowiki>not_in</nowiki>
+| <nowiki>not field in value</nowiki>
+|-
+| <nowiki>between</nowiki>
+| <nowiki>field.between(value1, value2)</nowiki>
+|-
+| <nowiki>not_between</nowiki>
+| <nowiki>!field.between(value1, value2)</nowiki>
+|-
+| <nowiki>in_calendar_day</nowiki>
+| <nowiki>field.in_day(value)</nowiki>
+|-
+| <nowiki>in_last</nowiki>
+| <nowiki>field.in_last(value, 'HOUR' | 'DAY' | 'WEEK' | 'MONTH' | 'YEAR')</nowiki>
+|-
+| <nowiki>in_calendar_month</nowiki>
+| <nowiki>field.in_month(value)</nowiki>
+|-
+| <nowiki>in_calendar_week</nowiki>
+| <nowiki>field.in_week(value)</nowiki>
+|-
+| <nowiki>in_calendar_year</nowiki>
+| <nowiki>field.in_year(value)</nowiki>
+|}
+
+===Entity | Multi-Entity===
+{|
+!|Shotgun API Operator
+!|ORM Search Syntax
+|-
+| <nowiki>is</nowiki>
+| <nowiki>field == value</nowiki>
+|-
+| <nowiki>is_not</nowiki>
+| <nowiki>field != value</nowiki>
+|-
+| <nowiki>in</nowiki>
+| <nowiki>field in value</nowiki>
+|-
+| <nowiki>not_in</nowiki>
+| <nowiki>not field in value</nowiki>
+|-
+| <nowiki>name_contains</nowiki>
+| <nowiki>field.name_contains(value)</nowiki>
+|-
+| <nowiki>name_not_contains</nowiki>
+| <nowiki>!field.name_contains(value)</nowiki>
+|-
+| <nowiki>name_is</nowiki>
+| <nowiki>field.name_is(value)</nowiki>
+|-
+| <nowiki>type_is</nowiki>
+| <nowiki>field.type(value)</nowiki>
+|-
+| <nowiki>type_is_not</nowiki>
+| <nowiki>!field.type(value)</nowiki>
+|}
+
+* The operator "<i>name_is</i>" is not available for Multi-Entity fields.
+
+===Float | Int===
+{|
+!|Shotgun API Operator
+!|ORM Search Syntax
+|-
+| <nowiki>is</nowiki>
+| <nowiki>field == value</nowiki>
+|-
+| <nowiki>is_not</nowiki>
+| <nowiki>field != value</nowiki>
+|-
+| <nowiki>less_than</nowiki>
+| <nowiki>field < value</nowiki>
+|-
+| <nowiki>greater_than</nowiki>
+| <nowiki>field > value</nowiki>
+|-
+| <nowiki>in</nowiki>
+| <nowiki>field in value</nowiki>
+|-
+| <nowiki>not_in</nowiki>
+| <nowiki>not field in value</nowiki>
+|-
+| <nowiki>between</nowiki>
+| <nowiki>field.between(value1, value2)</nowiki>
+|-
+| <nowiki>not_between</nowiki>
+| <nowiki>!field.between(value1, value2)</nowiki>
+|}
+
+===Text===
+{|
+!|Shotgun API Operator
+!|ORM Search Syntax
+|-
+| <nowiki>is</nowiki>
+| <nowiki>field == value</nowiki>
+|-
+| <nowiki>is_not</nowiki>
+| <nowiki>field != value</nowiki>
+|-
+| <nowiki>less_than</nowiki>
+| <nowiki>field < value</nowiki>
+|-
+| <nowiki>greater_than</nowiki>
+| <nowiki>field > value</nowiki>
+|-
+| <nowiki>in</nowiki>
+| <nowiki>field in value</nowiki>
+|-
+| <nowiki>not_in</nowiki>
+| <nowiki>not field in value</nowiki>
+|-
+| <nowiki>contains</nowiki>
+| <nowiki>field.contains(value)</nowiki>
+|-
+| <nowiki>not_contains</nowiki>
+| <nowiki>!field.contains(value)</nowiki>
+|-
+| <nowiki>ends_with</nowiki>
+| <nowiki>field.endswith(value)</nowiki>
+|-
+| <nowiki>starts_with</nowiki>
+| <nowiki>field.startswith(value)</nowiki>
+|}
