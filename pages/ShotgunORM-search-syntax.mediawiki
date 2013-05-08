@@ -167,9 +167,6 @@ Replace the word "<i>field</i>" with the Shotgun api field name and replace "<i>
 | <nowiki>in_calendar_day</nowiki>
 | <nowiki>field.in_day(value)</nowiki>
 |-
-| <nowiki>in_last</nowiki>
-| <nowiki>field.in_last(value, 'HOUR' | 'DAY' | 'WEEK' | 'MONTH' | 'YEAR')</nowiki>
-|-
 | <nowiki>in_calendar_month</nowiki>
 | <nowiki>field.in_month(value)</nowiki>
 |-
@@ -178,6 +175,12 @@ Replace the word "<i>field</i>" with the Shotgun api field name and replace "<i>
 |-
 | <nowiki>in_calendar_year</nowiki>
 | <nowiki>field.in_year(value)</nowiki>
+|-
+| <nowiki>in_last</nowiki>
+| <nowiki>field.in_last(value, 'HOUR' | 'DAY' | 'WEEK' | 'MONTH' | 'YEAR')</nowiki>
+|-
+| <nowiki>in_next</nowiki>
+| <nowiki>field.in_next(value, 'HOUR' | 'DAY' | 'WEEK' | 'MONTH' | 'YEAR')</nowiki>
 |}
 
 ===Entity | Multi-Entity===
