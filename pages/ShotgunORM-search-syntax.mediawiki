@@ -108,6 +108,8 @@ Here is what the search string looks like when expanded into a Shotgun formatted
 }
 ```
 
+The ShotgunORM provides a utility function [[ShotgunORM.parseFromLogicalOp()]] for converting Shotgun logical operators into search expressions.
+
 ==Field operator syntax==
 Replace the word "<i>field</i>" with the Shotgun api field name and replace "<i>value#</i>" with the comparison value.
 
