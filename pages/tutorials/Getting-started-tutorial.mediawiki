@@ -88,7 +88,7 @@ For more information on the official Shotgun Software Python API search syntax r
 ====ShotgunORM method====
 The ShogunORM methods for searching [[SgSession.search()]] and [[SgSession.searchOne()]] while similiar to the official API differ in there search filters parameter.
 
-The search filters parameter for the ShotgunORM is an expression string instead of a nested list of search parameters like in the official API method.  Using a search string is more readable then the nested list method and supports joins in a more user friendly manor.
+The search filters parameter for the ShotgunORM is an expression string instead of a nested list like in the official API method.  Using a search string is more readable then the nested list method and supports joins in a more user friendly manor.
 
 ```python
 import ShotgunORM
@@ -133,7 +133,7 @@ result: <Shotgun.Project.Asset(id:1337)>
 
 <blockquote>
 '''Info:'''<p>
-The repr for SgEntity objects displays wether the Entity is specific to a project or is a global Entity.  When the repr string begings with "Shotgun.Project." you know the Entity is specific to a project.  When it only begins with "Shotgun." its a global Entity.</p>
+The repr for SgEntity objects displays wether the Entity is specific to a project or is a global Entity.  When the repr string begins with "Shotgun.Project." you know the Entity is specific to a project.  When it only begins with "Shotgun." its a global Entity.</p>
 </blockquote>
 
 ===Fields===
