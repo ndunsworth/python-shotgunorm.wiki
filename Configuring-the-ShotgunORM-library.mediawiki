@@ -175,9 +175,6 @@ __all__ = [
   'SHOTGUNAPI_NAME'
 ]
 
-# Python imports
-import os
-
 # This module imports
 import ShotgunORM
 
@@ -211,8 +208,8 @@ ENABLE_FIELD_QUERY_PROFILING = False
 #
 ################################################################################
 
-# Do not remove the entry for "Entity".  This is the class used for all
-# un-definied Entity types!
+# Do not remove the entry for "Entity"!  This is the class used for all
+# un-definied Entity types.
 ShotgunORM.SgEntity.registerDefaultEntityClass(
   sgEntityCls=ShotgunORM.SgEntity,
   sgEntityTypes=['Entity']
@@ -266,6 +263,10 @@ ShotgunORM.SgEntity.registerDefaultEntityClass(
 ################################################################################
 #
 # Config for the default fields to fill in for Entities.
+#
+# To configure an Entity to pull all fields pass ['all'] to sgFields.
+#
+# To configure an Entity to pull no fields pass ['none'] or [] to sgFields.
 #
 ################################################################################
 
