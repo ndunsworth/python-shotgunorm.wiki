@@ -80,6 +80,38 @@ ShotgunORM.SgSchema.registerDefaultQueryFields(
 )
 ```
 
+Configure an Entity to pull all fields.
+
+```python
+# ./ShotgunORM/config/__init__.py
+
+ShotgunORM.SgSchema.registerDefaultQueryFields(
+  sgEntityType='Booking',
+  sgQueryTemplates=['default'],
+  sgFields=['all']
+)
+```
+
+Configure an Entity to pull no fields.
+
+```python
+# ./ShotgunORM/config/__init__.py
+
+# Method one
+ShotgunORM.SgSchema.registerDefaultQueryFields(
+  sgEntityType='Booking',
+  sgQueryTemplates=['default'],
+  sgFields=['none']
+)
+
+# Method two
+ShotgunORM.SgSchema.registerDefaultQueryFields(
+  sgEntityType='Booking',
+  sgQueryTemplates=['default'],
+  sgFields=[]
+)
+```
+
 ==Enabling Loggers==
 The ShotgunORM has a number of loggers all of which are specific to certain classes.
 
