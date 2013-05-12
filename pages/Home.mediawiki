@@ -10,17 +10,20 @@ The ShotgunORM Python library is an object relational mapping package for Shotgu
 
 ==Dependencies==
 Required:
-* Python Version 2.6 or greater
-* Shotgun Software Python API - [https://github.com/shotgunsoftware/python-api link]
+:* Python Version 2.6 or greater
+:* Shotgun Software Python API - [https://github.com/shotgunsoftware/python-api link]
 
 ==Installation==
 Install ShotgunORM directory into your Python path.
 
 ==Documentation==
 ===Tutorials===
-* [[Tutorials are for noobs give it to me quick]]
-* [[Getting started tutorial]]
-* [[Advanced tutorial]]
-* [[Configuring the ShotgunORM library]]
+====Using the ShotgunORM====
+:* [[Tutorials are for noobs give it to me quick]]
+:* [[Getting started tutorial]]
+:* [[Advanced tutorial]]
+====Search and Configuration====
+:* [[ShotgunORM-search-syntax]]
+:* [[Configuring the ShotgunORM library]]
 ===API===
 * [[Overview API documentation]] (For more in-depth API documention see the Epydoc files in the "./src/ShotgunORM/docs" directory)
