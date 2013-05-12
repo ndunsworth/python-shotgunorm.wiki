@@ -21,6 +21,11 @@ Entities are represented by the SgEntity class.
 randomAsset = session.findOne('Asset', [])
 ```
 
+The ShotgunORM has its own [[ShotgunORM-search-syntax|search language]].
+```python
+randomAsset = session.searchOne('Asset', 'id != 10 and project != None')
+```
+
 ==Getting a fields value and setting a fields value==
 Fields are represented by the SgEntityField class. You access fields as properties on the SgEntity class.
 
