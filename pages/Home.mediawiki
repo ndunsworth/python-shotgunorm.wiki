@@ -23,7 +23,7 @@ Install ShotgunORM directory into your Python path.
 :* [[Getting started tutorial]]
 :* [[Advanced tutorial]]
 ====Search and Configuration====
-:* [[ShotgunORM-search-syntax]]
+:* [[ShotgunORM-search-syntax|ShotgunORM search syntax]]
 :* [[Configuring the ShotgunORM library]]
 ===API===
 * [[Overview API documentation]] (For more in-depth API documention see the Epydoc files in the "./src/ShotgunORM/docs" directory)
