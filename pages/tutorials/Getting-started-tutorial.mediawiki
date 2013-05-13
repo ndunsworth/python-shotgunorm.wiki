@@ -51,10 +51,10 @@ SCRIPT_KEY = 'bf8522eb4fc16a2b5bdf5ae8fc235e8439f3eadb'
 connection = ShotgunORM.SgConnection(SERVER_URL, SCRIPT_LOGIN, SCRIPT_KEY)
 
 # Un-cached session
-session = connection.session()
+session = connection.session(entitiesPersist=False)
 
 # Cached session
-session = connection.session(entitiesPersist=True)
+session = connection.session()
 ```
 
 
