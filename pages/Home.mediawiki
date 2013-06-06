@@ -5,9 +5,13 @@ The ShotgunORM Python library is an object relational mapping package for Shotgu
 
 ==Features==
 * Object oriented
-* Easily customizable
+* Easily customizable, create your own sub-classes for any Entity type
+* Callback system
 * Custom scripting language for Shotgun database searches
 * Support for Entity summary fields
+* Ability to attached custom user fields on Entities which do not exist as part of the database Schema
+* Asynchronous background field pulling
+* Thread safe
 * Reduces code complexity
 
 ==Dependencies==
