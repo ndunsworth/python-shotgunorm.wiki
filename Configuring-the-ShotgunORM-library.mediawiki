@@ -117,9 +117,11 @@ The ShotgunORM has a number of loggers all of which are specific to certain clas
 
 The list of available loggers is.
 * LoggerCallback
+* LoggerConnection
 * LoggerEntity
-* LoggerEntityField
+* LoggerField
 * LoggerFactory
+* LoggerQueryEngine
 * LoggerSchema
 * LoggerScriptEngine
 * LoggerSession
@@ -222,7 +224,7 @@ ShotgunORM.SgEntity.registerDefaultEntityClass(
 
 ShotgunORM.SgEntity.registerDefaultEntityClass(
   sgEntityCls=ShotgunORM.SgAppWelcome,
-  sgEntityTypes=['SgAppWelcome'],
+  sgEntityTypes=['AppWelcome'],
 )
 
 ShotgunORM.SgEntity.registerDefaultEntityClass(
@@ -248,6 +250,16 @@ ShotgunORM.SgEntity.registerDefaultEntityClass(
 ShotgunORM.SgEntity.registerDefaultEntityClass(
   sgEntityCls=ShotgunORM.SgNote,
   sgEntityTypes=['Note']
+)
+
+ShotgunORM.SgEntity.registerDefaultEntityClass(
+  sgEntityCls=ShotgunORM.SgPhase,
+  sgEntityTypes=['Phase']
+)
+
+ShotgunORM.SgEntity.registerDefaultEntityClass(
+  sgEntityCls=ShotgunORM.SgTask,
+  sgEntityTypes=['Task']
 )
 
 ShotgunORM.SgEntity.registerDefaultEntityClass(
@@ -623,8 +635,9 @@ ShotgunORM.SgSchema.registerDefaultQueryFields(
 #
 #ShotgunORM.LoggerCallback.setLevel(logging.DEBUG)
 #ShotgunORM.LoggerEntity.setLevel(logging.DEBUG)
-#ShotgunORM.LoggerEntityField.setLevel(logging.DEBUG)
+#ShotgunORM.LoggerField.setLevel(logging.DEBUG)
 #ShotgunORM.LoggerFactory.setLevel(logging.DEBUG)
+#ShotgunORM.LoggerQueryEngine.setLevel(logging.DEBUG)
 #ShotgunORM.LoggerSchema.setLevel(logging.DEBUG)
 #ShotgunORM.LoggerScriptEngine.setLevel(logging.DEBUG)
 #ShotgunORM.LoggerSession.setLevel(logging.DEBUG)
