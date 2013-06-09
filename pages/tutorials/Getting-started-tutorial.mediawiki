@@ -88,7 +88,7 @@ For more information on the official Shotgun Software Python API search syntax r
 ====ShotgunORM method====
 The ShogunORM methods for searching [[SgSession.search()]] and [[SgSession.searchOne()]] while similiar to the official API differ in there search filters parameter.
 
-The search filters parameter for the ShotgunORM is an expression string instead of a nested list like in the official API method.  Using a search string is more readable then the nested list method and supports joins in a more user friendly manor.
+The search filters parameter for the ShotgunORM is an expression string instead of a nested list like in the official API method.  Using a search string is more readable then the nested list method and supports joins in a more user friendly manner.
 
 ```python
 import ShotgunORM
