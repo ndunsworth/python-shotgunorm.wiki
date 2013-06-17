@@ -68,70 +68,6 @@ SgConnections have a setting that defines which query template they will use.  Y
 ```python
 # ./ShotgunORM/config/__init__.py
 
-ShotgunORM.SgSchema.registerDefaultQueryFields(
-  sgEntityType='Booking',
-  sgQueryTemplates=['default'],
-  sgFields=[
-    'end_date',
-    'note',
-    'project',
-    'start_date'
-  ]
-)
-```
-
-Configure an Entity to pull all fields.
-
-```python
-# ./ShotgunORM/config/__init__.py
-
-ShotgunORM.SgSchema.registerDefaultQueryFields(
-  sgEntityType='Booking',
-  sgQueryTemplates=['default'],
-  sgFields=['all']
-)
-```
-
-Configure an Entity to pull no fields.
-
-```python
-# ./ShotgunORM/config/__init__.py
-
-# Method one
-ShotgunORM.SgSchema.registerDefaultQueryFields(
-  sgEntityType='Booking',
-  sgQueryTemplates=['default'],
-  sgFields=['none']
-)
-
-# Method two
-ShotgunORM.SgSchema.registerDefaultQueryFields(
-  sgEntityType='Booking',
-  sgQueryTemplates=['default'],
-  sgFields=[]
-)
-```
-
-==Enabling Loggers==
-The ShotgunORM has a number of loggers all of which are specific to certain classes.
-
-The list of available loggers is.
-* LoggerCallback
-* LoggerConnection
-* LoggerEntity
-* LoggerField
-* LoggerFactory
-* LoggerQueryEngine
-* LoggerSchema
-* LoggerScriptEngine
-* LoggerSession
-
-By default ShotgunORM loggers look for an environmental variable that will trigger them to set their level to DEBUG.
-
-The name of the environmental variable that each logger looks for follows the format "PY_SHOTGUNORM_%s_DEBUG" where "%s" is the name of the class the logger represents in capital letters.
-
-==Default configuration file==
-```python
 # Copyright (c) 2013, Nathan Dunsworth - NFXPlugins
 # All rights reserved.
 #
@@ -308,8 +244,6 @@ ShotgunORM.SgSchema.registerDefaultQueryFields(
   sgFields=[
     'description',
     'display_name',
-    'file_extension',
-    'file_size',
     'filename',
     'project',
     'sg_type',
@@ -476,9 +410,6 @@ ShotgunORM.SgSchema.registerDefaultQueryFields(
   sgQueryTemplates=['default'],
   sgFields=[
     'code',
-    'description',
-    'image',
-    'notes',
     'project',
     'versions'
   ]
@@ -489,8 +420,7 @@ ShotgunORM.SgSchema.registerDefaultQueryFields(
   sgQueryTemplates=['default'],
   sgFields=[
     'name',
-    'phases',
-    'users'
+    'phases'
   ]
 )
 
@@ -509,10 +439,9 @@ ShotgunORM.SgSchema.registerDefaultQueryFields(
   sgEntityType='Sequence',
   sgQueryTemplates=['default'],
   sgFields=[
-    'description',
+    'code',
     'project',
-    'shots',
-    'tasks'
+    'shots'
   ]
 )
 
@@ -640,7 +569,6 @@ ShotgunORM.SgSchema.registerDefaultQueryFields(
 #ShotgunORM.LoggerQueryEngine.setLevel(logging.DEBUG)
 #ShotgunORM.LoggerSchema.setLevel(logging.DEBUG)
 #ShotgunORM.LoggerScriptEngine.setLevel(logging.DEBUG)
-#ShotgunORM.LoggerSession.setLevel(logging.DEBUG)
 
 ################################################################################
 #
