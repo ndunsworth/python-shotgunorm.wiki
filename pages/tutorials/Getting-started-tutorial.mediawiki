@@ -34,38 +34,14 @@ connection = ShotgunORM.SgConnection(SERVER_URL, SCRIPT_LOGIN, SCRIPT_KEY)
 
 After running the above code you now have a connection to your Shotgun database represented by the variable connection.
 
-===Connection session object===
-The ShotgunORM slightly differs from the official Python API in that you do not communicate directly with your Shotgun database through the connection object.  Communicating with your Shotgun database in the ORM is done through a [[SgSession]] object.
-
-Sessions can be thought of as a localized scope that can be cached so duplicate calls to Shotgun are not incurred.  Sessions need not persist for the entire life of your code either.  They can be created and left to fall out of scope as needed.
-
-To create a session you tell the SgConnection to create one.
-
-```python
-import ShotgunORM
-
-SERVER_URL = 'https://leetstudios.shotgunstudio.com'
-SCRIPT_LOGIN = 'uber_script'
-SCRIPT_KEY = 'bf8522eb4fc16a2b5bdf5ae8fc235e8439f3eadb'
-
-connection = ShotgunORM.SgConnection(SERVER_URL, SCRIPT_LOGIN, SCRIPT_KEY)
-
-# Un-cached session
-session = connection.session(entitiesPersist=False)
-
-# Cached session
-session = connection.session()
-```
-
-
 ==Querying Entities from Shotgun==
 ===Search syntax===
-The ShotgunORM supports two distinct methods for searching the Shotgun database.  All queries to the database are handled by the connection's session objects.
+The ShotgunORM supports two distinct methods for searching the Shotgun database.  All queries to the database are handled by the SgConnection objects.
 
 ====Shotgun API method====
 The official Shotgun Software Python API search method is supported by the ShotgunORM.
 
-Searches are ran by calling the [[SgSession.find()]] or [[SgSession.findOne()]] functions and specifiying an Entity type followed by a nested list of search parameters.
+Searches are ran by calling the [[SgConnection.find()]] or [[SgConnection.findOne()]] functions and specifiying an Entity type followed by a nested list of search parameters.
 
 ```python
 import ShotgunORM
@@ -75,9 +51,8 @@ SCRIPT_LOGIN = 'uber_script'
 SCRIPT_KEY = 'bf8522eb4fc16a2b5bdf5ae8fc235e8439f3eadb'
 
 connection = ShotgunORM.SgConnection(SERVER_URL, SCRIPT_LOGIN, SCRIPT_KEY)
-session = connection.session()
 
-someRandomAsset = session.findOne('Asset', [ ['id', 'is_not', 420] ])
+someRandomAsset = connection.findOne('Asset', [ ['id', 'is_not', 420] ])
 ```
 
 <blockquote>
@@ -86,7 +61,7 @@ For more information on the official Shotgun Software Python API search syntax r
 </blockquote>
 
 ====ShotgunORM method====
-The ShotgunORM methods for searching [[SgSession.search()]] and [[SgSession.searchOne()]] while similiar to the official API differ in there search filters parameter.
+The ShotgunORM methods for searching [[SgConnection.search()]] and [[SgConnection.searchOne()]] while similiar to the official API differ in there search filters parameter.
 
 The search filters parameter for the ShotgunORM is an expression string instead of a nested list like in the official API method.  Using a search string is more readable then the nested list method and supports joins in a more user friendly manner.
 
@@ -98,9 +73,8 @@ SCRIPT_LOGIN = 'uber_script'
 SCRIPT_KEY = 'bf8522eb4fc16a2b5bdf5ae8fc235e8439f3eadb'
 
 connection = ShotgunORM.SgConnection(SERVER_URL, SCRIPT_LOGIN, SCRIPT_KEY)
-session = connection.session()
 
-someRandomAsset = session.searchOne('Asset', 'id != 420')
+someRandomAsset = connection.searchOne('Asset', 'id != 420')
 ```
 
 <blockquote>
@@ -122,9 +96,8 @@ SCRIPT_LOGIN = 'uber_script'
 SCRIPT_KEY = 'bf8522eb4fc16a2b5bdf5ae8fc235e8439f3eadb'
 
 connection = ShotgunORM.SgConnection(SERVER_URL, SCRIPT_LOGIN, SCRIPT_KEY)
-session = connection.session()
 
-someRandomAsset = session.findOne('Asset', [])
+someRandomAsset = connection.findOne('Asset', [])
 
 print someRandomAsset
 
@@ -151,7 +124,6 @@ SCRIPT_LOGIN = 'uber_script'
 SCRIPT_KEY = 'bf8522eb4fc16a2b5bdf5ae8fc235e8439f3eadb'
 
 connection = ShotgunORM.SgConnection(SERVER_URL, SCRIPT_LOGIN, SCRIPT_KEY)
-session = connection.session()
 
 someRandomAsset = connection.findOne('Asset', [])
 
@@ -170,7 +142,6 @@ SCRIPT_LOGIN = 'uber_script'
 SCRIPT_KEY = 'bf8522eb4fc16a2b5bdf5ae8fc235e8439f3eadb'
 
 connection = ShotgunORM.SgConnection(SERVER_URL, SCRIPT_LOGIN, SCRIPT_KEY)
-session = connection.session()
 
 someRandomAsset = connection.findOne('Asset', [])
 
@@ -188,9 +159,8 @@ SCRIPT_LOGIN = 'uber_script'
 SCRIPT_KEY = 'bf8522eb4fc16a2b5bdf5ae8fc235e8439f3eadb'
 
 connection = ShotgunORM.SgConnection(SERVER_URL, SCRIPT_LOGIN, SCRIPT_KEY)
-session = connection.session()
 
-someRandomAsset = session.findOne('Asset', [])
+someRandomAsset = connection.findOne('Asset', [])
 
 # Accessing the field value as a property on the SgEntity.
 assetCode = someRandomAsset.code
@@ -225,9 +195,8 @@ SCRIPT_LOGIN = 'uber_script'
 SCRIPT_KEY = 'bf8522eb4fc16a2b5bdf5ae8fc235e8439f3eadb'
 
 connection = ShotgunORM.SgConnection(SERVER_URL, SCRIPT_LOGIN, SCRIPT_KEY)
-session = connection.session()
 
-someRandomAsset = session.findOne('Asset', [])
+someRandomAsset = connection.findOne('Asset', [])
 
 # Get a range of field values.
 values = someRandomAsset.fieldValues(['code', 'project', 'created_by'])
@@ -252,7 +221,6 @@ SCRIPT_LOGIN = 'uber_script'
 SCRIPT_KEY = 'bf8522eb4fc16a2b5bdf5ae8fc235e8439f3eadb'
 
 connection = ShotgunORM.SgConnection(SERVER_URL, SCRIPT_LOGIN, SCRIPT_KEY)
-session = connection.session()
 
 someRandomAsset = connection.findOne('Asset', [])
 
@@ -274,7 +242,7 @@ result: 'way better description'
 ===Commiting modifications===
 When a field is modified the change is only represented locally, the Shotgun database does not yet reflect the new modification.  To make the modification permanent you must commit the change.
 
-Commits for Entities can be achieved in one of two ways.  The first method invloves invoking the [[SgEntity.commit()]] function and the second is by passing the Entity to your sessions [[SgSession.batch()]] function.
+Commits for Entities can be achieved in one of two ways.  The first method invloves invoking the [[SgEntity.commit()]] function and the second is by passing the Entity to your connections [[SgConnection.batch()]] function.
 
 ```python
 import ShotgunORM
@@ -284,7 +252,6 @@ SCRIPT_LOGIN = 'uber_script'
 SCRIPT_KEY = 'bf8522eb4fc16a2b5bdf5ae8fc235e8439f3eadb'
 
 connection = ShotgunORM.SgConnection(SERVER_URL, SCRIPT_LOGIN, SCRIPT_KEY)
-session = connection.session()
 
 someRandomAsset = connection.findOne('Asset', [])
 
@@ -297,11 +264,11 @@ someRandomAsset.commit()
 # Set the description field to a new value.
 someRandomAsset.description = 'way better description'
 
-# Commit the change in a batch call with the session.
-session.batch([someRandomAsset])
+# Commit the change in a batch call with the connection.
+connection.batch([someRandomAsset])
 ```
 
-You may have noticed that the session does not require you to formulate a batch blob.  The ShotgunORM strictly deals with SgEntity objects and there is not need to manually build the Shotgun dictionary for a batch call.
+You may have noticed that the connection does not require you to formulate a batch blob.  The ShotgunORM strictly deals with SgEntity objects and there is not need to manually build the Shotgun dictionary for a batch call.
 
 If you would like the raw Shotgun formatted batch blob of the Entity you can call the [[SgEntity.toBatchFieldData()]] function.
 
@@ -321,7 +288,6 @@ SCRIPT_LOGIN = 'uber_script'
 SCRIPT_KEY = 'bf8522eb4fc16a2b5bdf5ae8fc235e8439f3eadb'
 
 connection = ShotgunORM.SgConnection(SERVER_URL, SCRIPT_LOGIN, SCRIPT_KEY)
-session = connection.session()
 
 someRandomAsset = connection.findOne('Asset', [])
 
@@ -344,7 +310,7 @@ You can specify a specific range of fields to revert by passing a list of field 
 ===Syncing with Shotgun===
 To bring an Entity and all its field values up to date with Shotgun you call its [[SgEntity.sync()]] function.
 
-Calling sync invalidates any previously pulled field values however it should be noted that fields which contain un-commited modifications are left un-touched.
+Calling sync invalidates any previously pulled field values.  Make sure to read the documetation on [[SgEntity.sync()]] for additional arguments.
 
 ```python
 import ShotgunORM
@@ -354,7 +320,6 @@ SCRIPT_LOGIN = 'uber_script'
 SCRIPT_KEY = 'bf8522eb4fc16a2b5bdf5ae8fc235e8439f3eadb'
 
 connection = ShotgunORM.SgConnection(SERVER_URL, SCRIPT_LOGIN, SCRIPT_KEY)
-session = connection.session()
 
 someRandomAsset = connection.findOne('Asset', [])
 
@@ -372,9 +337,9 @@ result: 'Bob was here!'
 
 ==Creating new Entities==
 ===Creating a new Entity===
-New Entities are created by calling the sessions [[SgSession.create()]] function.
+New Entities are created by calling the connections [[SgConnection.create()]] function.
 
-The sessions create function is very similar to the official Shotgun Python API with the one major difference being that newly created Entities are not immediately created in Shotgun.  It is up to the developer to run <i>SgEntity.commit()</i> on the returned Entity.
+The connections create function is very similar to the official Shotgun Python API with the one major difference being that newly created Entities are not immediately created in Shotgun.  It is up to the developer to run <i>SgEntity.commit()</i> on the returned Entity.
 
 In cases where you want to create a new Entity and immediately have it reflected in Shotgun the argument <i>"sgCommit=True"</i> can be passed to the create function.  This will create a new Entity and imediately commit it to the Shotgun database.
 
@@ -386,7 +351,6 @@ SCRIPT_LOGIN = 'uber_script'
 SCRIPT_KEY = 'bf8522eb4fc16a2b5bdf5ae8fc235e8439f3eadb'
 
 connection = ShotgunORM.SgConnection(SERVER_URL, SCRIPT_LOGIN, SCRIPT_KEY)
-session = connection.session()
 
 assetData = {
   'code': 'All_Your_Base',
@@ -394,7 +358,7 @@ assetData = {
 }
 
 # Create a new Asset Entity.
-newAsset1 = session.create('Asset', assetData)
+newAsset1 = connection.create('Asset', assetData)
 
 # Commit the Asset to Shotgun.
 newAsset1.commit()
@@ -405,7 +369,7 @@ assetData2 = {
 }
 
 # Create a new Asset and have it immediately commited to Shotgun.
-newAsset2 = session.create('Asset', assetData2, sgCommit=True)
+newAsset2 = connection.create('Asset', assetData2, sgCommit=True)
 ```
 
 ===Cloning an Entity===
@@ -421,7 +385,6 @@ SCRIPT_LOGIN = 'uber_script'
 SCRIPT_KEY = 'bf8522eb4fc16a2b5bdf5ae8fc235e8439f3eadb'
 
 connection = ShotgunORM.SgConnection(SERVER_URL, SCRIPT_LOGIN, SCRIPT_KEY)
-session = connection.session()
 
 someRandomAsset = sg.findOne('Asset', [])
 
