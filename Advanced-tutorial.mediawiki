@@ -1,0 +1,104 @@
+==Overview==
+This tutorial discusses more advanced topics as well as a few best practices for getting the most out of the ShotgunORM
+
+==SgEntity==
+===Background field pulling===
+The ShotgunORM has the ability to pull Entity field values in a background thread allowing main thread code to continue uninterrupted.
+
+Knowing when to background pull is dependent on what your code is doing and the desired end result.  Here are just a few examples of when background pulling may make sense.
+
+:* You don't want to stop the execution of your main thread.
+:* Situations where you want to limit the fields returned by a Shotgun query because some validations un-attainable through search filters need to happen first to further filter the query result thus optimizing your Shotgun connection.
+:* A function returns a list of Entities for a specific task and you want to prepare the Entities ahead of time.
+
+Take the following example.
+
+You have a list of version Entities and any version who's "code" field contains a certain sub-string it will be further queried for information and stored in a list.
+
+```python
+def findFooVersions(versions):
+  validVersions = []
+
+  for version in versions:
+    if version.code.startswith('foo'):
+      # Background fill specific fields because its valid
+      version.sync(['notes', 'task', 'user'], backgroundPull=True)
+
+      validVersions.append(version)
+
+  return validVersions
+
+versionList = sg.search('Asset', 'project.name_contains("Uber Movie")', ['code'])
+
+result = findFooVersions(versionList)
+```
+
+Granted the above example is very basic and could even of been achieved in the initial find call.  But it is demonstrative of how you can apply background pulling in a function that has no control of database search calls and is only passed Entities.
+
+Now lets look at a more practical implementation.
+
+The SgVersion class uses background pulling in a number of its functions that return other version Entities.  It utilizes the background pulling so that fields which are needed to perform certain tasks are pre-filled ahead of time.
+
+```python
+class SgVersion(ShotgunORM.SgEntity):
+  def otherVersions(self, ignoreProject=False):
+    '''
+    Returns all versions but not including this one.
+
+    Note:
+    This is performs a Shotgun search for its return value.
+    '''
+
+    self.sync(
+      ['code', 'project'],
+      ignoreValid=True,
+      ignoreWithUpdate=True,
+      backgroundPull=True
+    )
+
+    ...
+```
+
+The "otherVersions()" function uses the values of the version Entities "code" and "project" fields.  Because the values of the fields aren't needed until further down in the execution process of the function it instructs the Entity to start background filling the two fields values so that it can continue executing until the fields are needed.
+
+In the event the fields have not yet completed the background pull when they are asked for their values the fields will simply cause the "otherVersions()" function to wait until the process has completed.
+
+===View Entities web page===
+The SgEntity class contains a function that returns an Entities Shotgun url [[SgEntity.webUrl()]].  By default the function only returns the url string of the Entity.  When you pass the function a single argument that is a bool of True it will open the Entities url in the operating systems default web-browser.
+
+If the Entity does not exist in the Shotgun database then the Entity type web page will be opened instead.
+
+==SgField==
+===Entity and Multi-Entity fields value()===
+The "value(...)" function for Entity and Multi-Entity fields accepts an single argument which is used to specify a list of fields for the returned Entity(s) to fill.
+
+```python
+user = sg.searchOne('HumanUser', 'name == "Leroy Jenkins"')
+
+# Have the project Entity pre-fill the "name" and "users" fields
+proj = user.field('project').value(['name', 'users'])
+```
+
+For Multi-Entity fields the argument is a dictionary.  Each key of the dictionary is the name of an Entity type and the value is a list of the field names.  A dictionary is used instead of a single list because some Multi-Entity fields may return multiple Entity types.
+
+```python
+proj = sg.searchOne('Project', 'name == "Uber Movie"')
+
+# Have the phase Entities pre-fill the "code" and "color" fields
+phases = proj.field('phases').value(
+  {
+    'Phase': ['code', 'color']
+  }
+)
+```
+
+===Directly query Shotgun value===
+Should the need arise to get a fields value directly from Shotgun the SgField class contains a convenience function "valueSg()".
+
+```python
+user = sg.searchOne('HumanUser', 'name == "Mr Perfect"')
+
+projSgValue = user.field('Project').valueSg()
+```
+
+The SgEntity class also contains a function "valuesSg()" for querying multiple field values directly from Shotgun.
