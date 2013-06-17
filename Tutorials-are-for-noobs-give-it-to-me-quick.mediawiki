@@ -1,29 +1,22 @@
 No responsibility shall be implied if you should happen to really be a noob and hose your Shotgun database.
 
 ==Connecting to Shotgun==
-Connections are made with the SgConnection class.
+Connections are made with the SgConnection class.  They are what you use to communicate with the Shotgun database.
 
 ```python
 connection = ShotgunORM.SgConnection(URL, LOGIN, KEY)
-```
-
-==Create a session from the connection==
-Sessions are what you use to communicate with the Shotgun database.
-
-```python
-session = connection.session()
 ```
 
 ==Querying Entities==
 Entities are represented by the SgEntity class.
 
 ```python
-randomAsset = session.findOne('Asset', [])
+randomAsset = connection.findOne('Asset', [])
 ```
 
 The ShotgunORM has its own [[ShotgunORM-search-syntax|search language]].
 ```python
-randomAsset = session.searchOne('Asset', 'id != 10 and project != None')
+randomAsset = connection.searchOne('Asset', 'id != 10 and project != None')
 ```
 
 ==Getting a fields value and setting a fields value==
