@@ -94,7 +94,7 @@ Before redefining any class function its best to make sure their isn't a conveni
 :* <code>obj</code> <b>_widget</b><p>Stores the Entities widget</p>
 ===Tips===
 :* When doing any sort of custom commit code or when you want the Entities state not to change make sure to lock the Entity down using "with".
-:* Use <b>SgEntity.sync()</b> in functions ahead of time so that the fields can fetch in the background and be ready for when your code goes to request the fields value.  The Version class which ships with the ShotgunORM has good examples of doing this.
+:* Use [[SgEntity.sync()]] in functions ahead of time so that the fields can fetch in the background and be ready for when your code goes to request the fields value.  The Version class which ships with the ShotgunORM has good examples of doing this.
 :* Don't worry about checking if fields exist when calling any Entity function that takes a list of field names.  All Entity functions already handle such checking.  Check the result and then error if not all of the field names passed are returned.
 
 ==SgField==
@@ -102,4 +102,4 @@ Before redefining any class function its best to make sure their isn't a conveni
 :* <code>obj</code> <b>_value</b><p>Stores the fields value</p>
 
 ===Tips===
-:* If the fields value is mutable such as a list or dict, override <b>SgField._Value()</b> so that it returns a copy instead of the raw fields value. 
+:* If the fields value is mutable such as a list or dict, override [[SgField._Value()]] so that it returns a copy instead of the raw fields value. 
