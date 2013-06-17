@@ -23,12 +23,12 @@ searchResult = Shotgun.findOne('Version', [['id', 'is', 777]])
 searchResult = session.searchOne('Version', 'id == 777')
 ```
 
-The <i>SgSession.search()</i> and <i>SgSession.searchOne()</i> filters argument is an expression string instead of a nested list of data.
+The [[SgSession.search()]] and [[SgSession.searchOne()]] filters argument is an expression string instead of a nested list of data.
 
 The ShotgunORM automatically converts the expression string into a properly formated Shotgun filter for you.
 
 ==Using arguments in a search string==
-Search strings can access a list of arguments by referencing "<i>argv[#]</i>".  To specify the values of argv you pass a list as the argument "<i>sgSearchArgs</i>" when calling <i>SgSession.search()</i> and <i>SgSession.searchOne()</i>.
+Search strings can access a list of arguments by referencing "<i>argv[#]</i>".  To specify the values of argv you pass a list as the argument "<i>sgSearchArgs</i>" when calling [[SgSession.search()]] and [[SgSession.searchOne()]].
 
 ```python
 myArgs = ['comp', 777]
