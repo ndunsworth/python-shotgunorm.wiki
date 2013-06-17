@@ -1,0 +1,105 @@
+==Overview==
+Extending the ShotgunORM through sub-classes is fairly simple once you understand the basic concepts of how the classes operate and the convenience functions they define which allow you to easily extend a class without having to know every little detail about how the class works internally.
+
+===Class virtual functions===
+Class virtual functions are separated into two separate parts so that sub-classes which want to override the base classes functionality don't need to know every bit of the inner workings just to re-define simple behavior.
+
+Class functions that are configured for easy sub-classing have a child function that is of the same name but the child function begins with an underscore.
+
+```python
+class SgField(object):
+  def _setValue(self, sgData):
+    '''
+    Sub-class portion of SgField.setValue().
+
+    Default function returns False.
+
+    Note:
+      Fields store their value in the property self._value.  Do not attempt to
+      store the value for the field in another property on the class as SgField
+      assumes this is the location of its value and other functions interact
+      with it.
+
+      Sub-classes only need to convert the incoming data to their internal
+      format and return True.
+
+      You should check if the incoming value is the same as the current value
+      and return False without modfiying the fields value.
+
+      valid() and hasCommit() are set based upon the return result of True/False.
+
+    Args:
+      * (dict) sgData:
+        Dict of Shotgun formatted Entity field value.
+    '''
+
+    return False
+
+  def setValue(self, sgData):
+    '''
+    Set the value of the field to the Shotgun formatted dict passed through arg
+    "sgData".
+
+    Returns True on success.
+
+    Args:
+      * (dict) sgData:
+        New field value.
+    '''
+
+    with self:
+      if not self.isEditable():
+        raise RuntimeError('%s is not editable!' % ShotgunORM.mkEntityFieldString(self))
+
+      self.validate()
+
+      if sgData == None:
+        sgData = self.defaultValue()
+
+      updateResult = self._setValue(sgData)
+
+      if not updateResult:
+        if not self.isValid():
+          self.setValid(True)
+        
+        return False
+
+      self.setValid(True)
+
+      self.changed()
+
+      return True
+
+class SgFieldInt(ShotgunORM.SgField):
+  def _setValue(self, sgData):
+    if sgData != None:
+      try:
+        sgData = int(sgData)
+      except:
+        raise TypeError('%s invalid value type "%s", expected a int' % (self, type(sgData).__name__))
+
+    if self._value == sgData:
+      return False
+
+    self._value = sgData
+
+    return True
+```
+
+Before redefining any class function its best to make sure their isn't a convenience "_$FUNCTION" method.
+
+==SgEntity==
+===Variables===
+:* <code>dict</code> <b>_fields</b><p>Stores the Entities field objects</p>
+:* <code>obj</code> <b>_widget</b><p>Stores the Entities widget</p>
+===Tips===
+:* When doing any sort of custom commit code or when you want the Entities state not to change make sure to lock the Entity down using "with".
+:* Use <b>SgEntity.sync()</b> in functions ahead of time so that the fields can fetch in the background and be ready for when your code goes to request the fields value.  The Version class which ships with the ShotgunORM has good examples of doing this.
+:* Don't worry about checking if fields exist when calling any Entity function that takes a list of field names.  All Entity functions already handle such checking.  Check the result and then error if not all of the field names passed are returned.
+
+==SgField==
+===Variables===
+:* <code>obj</code> <b>_value</b><p>Stores the fields value</p>
+
+===Tips===
+:* If the fields value is mutable such as a list or dict, override <b>SgField._Value()</b> so that it returns a copy instead of the raw fields value. 
