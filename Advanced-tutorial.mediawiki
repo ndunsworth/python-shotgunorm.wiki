@@ -1,6 +1,104 @@
 ==Overview==
 This tutorial discusses more advanced topics as well as a few best practices for getting the most out of the ShotgunORM
 
+==SgConnection==
+===Enable / Disable Entity caching===
+Shotgun connections by default cache the values of Entity fields.  To understand caching it helps to also know how Entities work with Python and garbage collection.
+
+When a connection creates an Entity object the Entity is a singleton until it gets garbage collected.  In the following example both vars "p1" and "p2" both point to the same Entity object.
+
+```python
+
+shot1 = sg.searchOne('Shot', 'name == "shot001"')
+shot2 = sg.searchOne('Shot', 'name == "shot002"')
+
+p1 = shot1.project
+p2 = shot2.project
+
+print id(p1)
+
+result: 140469910666960
+
+print id(p2)
+
+result: 140469910666960
+```
+
+When Python garbage collects an Entity object the Entity instructs the connection to cache all its <b>unmodified</b> field values.  Fields that contain user modifications are not cacheable.  The next time the connection creates the Entity object any previously cached field values are retrieved and the fields of the Entity object are set to the cached data.
+
+Disabling Entity caching prevents Entities from caching field values when being garbage collected.  Thus the next time the Entity is created it will be forced to retrieve its field values from Shotgun.
+
+```python
+connection = ShotgunORM.SgConnection(SERVER_URL, SCRIPT_LOGIN, SCRIPT_KEY)
+
+# Disable
+connection.disableCaching()
+
+# Enable
+connection.enableCaching()
+```
+
+===Delete Entity cache===
+Deleting a connections Entity cache is achieved by calling the connections [[SgConnection.clearCache()]] function.  It is possible to only clear a sub-set of Entity types from the cache by passing a list of Entity types.
+
+```python
+# Clear all Entity caches
+connection.clearCache()
+
+# Clear only Shot and Asset Entity caches
+connection.clearCache(['Shot', 'Asset'])
+```
+
+
+===Connection specific classes===
+Registering an Entity class in the ShotgunORM affects all connections so how do you go about registering a set of Entity classes to use for a single [[SgConnection]]?
+
+To use connection specific Entity classes you manually create a class factory ([[SgEntityClassFactory]]) and pass it to the constructor of the connection.
+
+
+
+```python
+
+class CustomAsset(ShotgunORM.SgEntity):
+  '''
+  Custom Asset Entity class used by uber connection.
+  '''
+
+  ...
+
+
+class CustomVersion(ShotgunORM.SgEntity):
+  '''
+  Custom Version Entity class used by uber connection.
+  '''
+
+  ...
+
+# Create a dict and for each Entity type create a key and set the value to the class.
+conClasses = {
+  'Asset': CustomAsset,
+  'Version': CustomVersion
+}
+
+# Create the factory and specify its custom Entities.
+customFactory = ShotgunORM.SgEntityClassFactory.createFactory('customFactory', conClasses)
+
+# Create the connection and tell it to use the custom configured factory.
+connection = ShotgunORM.SgConnection(SERVER_URL, SCRIPT_LOGIN, SCRIPT_KEY, sgClassFactory=customFactory)
+```
+
+==SgSchema==
+===Export a connection schema to an XML===
+Exporting a connections schema to an XML file is fairly easy.
+
+```python
+schema = myConnection.schema()
+
+outPath = '/home/bob/Desktop/leetstudios.shotgunstudio.com.xml'
+
+schema.export(outPath)
+```
+
 ==SgEntity==
 ===Background field pulling===
 The ShotgunORM has the ability to pull Entity field values in a background thread allowing main thread code to continue uninterrupted.
@@ -59,9 +157,9 @@ class SgVersion(ShotgunORM.SgEntity):
     ...
 ```
 
-The "otherVersions()" function uses the values of the version Entities "code" and "project" fields.  Because the values of the fields aren't needed until further down in the execution process of the function it instructs the Entity to start background filling the two fields values so that it can continue executing until the fields are needed.
+The [[SgVersion.otherVersions()]] function uses the values of the version Entities "code" and "project" fields.  Because the values of the fields aren't needed until further down in the execution process of the function it instructs the Entity to start background filling the two fields values so that it can continue executing until the fields are needed.
 
-In the event the fields have not yet completed the background pull when they are asked for their values the fields will simply cause the "otherVersions()" function to wait until the process has completed.
+In the event the fields have not yet completed the background pull when they are asked for their values the fields will simply cause the [[SgVersion.otherVersions()]] function to wait until the process has completed.
 
 ===View Entities web page===
 The SgEntity class contains a function that returns an Entities Shotgun url [[SgEntity.webUrl()]].  By default the function only returns the url string of the Entity.  When you pass the function a single argument that is a bool of True it will open the Entities url in the operating systems default web-browser.
@@ -70,7 +168,7 @@ If the Entity does not exist in the Shotgun database then the Entity type web pa
 
 ==SgField==
 ===Entity and Multi-Entity fields value()===
-The "value(...)" function for Entity and Multi-Entity fields accepts an single argument which is used to specify a list of fields for the returned Entity(s) to fill.
+The [[SgField.value()]] function for Entity and Multi-Entity fields accepts an single argument which is used to specify a list of fields for the returned Entity(s) to fill.
 
 ```python
 user = sg.searchOne('HumanUser', 'name == "Leroy Jenkins"')
@@ -93,7 +191,7 @@ phases = proj.field('phases').value(
 ```
 
 ===Directly query Shotgun value===
-Should the need arise to get a fields value directly from Shotgun the SgField class contains a convenience function "valueSg()".
+Should the need arise to get a fields value directly from Shotgun the SgField class contains a convenience function [[SgField.valueSg()]].
 
 ```python
 user = sg.searchOne('HumanUser', 'name == "Mr Perfect"')
@@ -101,4 +199,10 @@ user = sg.searchOne('HumanUser', 'name == "Mr Perfect"')
 projSgValue = user.field('Project').valueSg()
 ```
 
-The SgEntity class also contains a function "valuesSg()" for querying multiple field values directly from Shotgun.
+The SgEntity class also contains a function [[SgEntity.valuesSg()]] for querying multiple field values directly from Shotgun.
+
+```python
+user = sg.searchOne('HumanUser', 'name == "Mr Perfect"')
+
+values = user.valuesSg(['name', 'id', 'projects'])
+```
