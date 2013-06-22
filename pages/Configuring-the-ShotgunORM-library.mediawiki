@@ -18,7 +18,7 @@ Custom classes can be registered for a single Entity type or for multiple Entity
 
 <h4>Function</h4>
 
-<code>void</code> <b>ShotgunORM.SgEntity.registerDefaultEntityClass</b>(<code>class</code> <i>sgEntityCls</i>, <code>list</code> <i>sgEntityTypes</i>)
+<code>def</code> <b>ShotgunORM.SgEntity.registerDefaultEntityClass</b>(<code>class</code> <i>sgEntityCls</i>, <code>list</code> <i>sgEntityTypes</i>)
 
 <h4>Parameters</h4>
 
@@ -57,13 +57,80 @@ SgConnections have a setting that defines which query template they will use.  Y
 
 <h4>Function</h4>
 
-<code>void</code> <b>ShotgunORM.SgSchema.registerDefaultQueryFields</b>(<code>str</code> <i>sgEntityType</i>, <code>list</code> <i>sgQueryTemplates</i>, <code>list</code> <i>sgFields</i>)
+<code>def</code> <b>ShotgunORM.SgSchema.registerDefaultQueryFields</b>(<code>str</code> <i>sgEntityType</i>, <code>list</code> <i>sgQueryTemplates</i>, <code>list</code> <i>sgFields</i>)
 
 <h4>Parameters</h4>
 
 :* <code>str</code> <b>sgEntityType</b><p>Specifies the Entity type for whos default fields to set.</p>
 :* <code>list</code> <b>sgQueryTemplates</b><p>A list of query template names that will be set to use the specified fields for the Entity type.</p>
 :* <code>list</code> <b>sgFields</b><p>A list of the default fields to return.</p>
+
+```python
+# ./ShotgunORM/config/__init__.py
+
+ShotgunORM.SgSchema.registerDefaultQueryFields(
+  sgEntityType='Booking',
+  sgQueryTemplates=['default'],
+  sgFields=[
+    'end_date',
+    'note',
+    'project',
+    'start_date'
+  ]
+)
+```
+
+Configure an Entity to pull all fields.
+
+```python
+# ./ShotgunORM/config/__init__.py
+
+ShotgunORM.SgSchema.registerDefaultQueryFields(
+  sgEntityType='Booking',
+  sgQueryTemplates=['default'],
+  sgFields=['all']
+)
+```
+
+Configure an Entity to pull no fields.
+
+```python
+# ./ShotgunORM/config/__init__.py
+
+# Method one
+ShotgunORM.SgSchema.registerDefaultQueryFields(
+  sgEntityType='Booking',
+  sgQueryTemplates=['default'],
+  sgFields=['none']
+)
+
+# Method two
+  ShotgunORM.SgSchema.registerDefaultQueryFields(
+  sgEntityType='Booking',
+  sgQueryTemplates=['default'],
+  sgFields=[]
+)
+```
+
+==Enabling Loggers==
+The ShotgunORM has a number of loggers all of which are specific to certain classes.
+
+The list of available loggers is.
+* LoggerCallback
+* LoggerConnection
+* LoggerEntity
+* LoggerField
+* LoggerFactory
+* LoggerQueryEngine
+* LoggerSchema
+* LoggerScriptEngine
+* LoggerSession
+
+By default ShotgunORM loggers look for an environmental variable that will trigger them to set their level to DEBUG.
+
+The name of the environmental variable that each logger looks for follows the format "PY_SHOTGUNORM_%s_DEBUG" where "%s" is the name of the class the logger represents in capital letters.
+
+==Default configuration file==
 
 ```python
 # ./ShotgunORM/config/__init__.py
