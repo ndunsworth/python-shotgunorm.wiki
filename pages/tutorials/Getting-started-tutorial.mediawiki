@@ -106,7 +106,7 @@ result: <Shotgun.Project.Asset(id:1337)>
 
 While an Entity exists in Python it is a singleton object.  If two fields point to the same Entity the object returned will be the same.
 
-It's highly recommended that you read the section [[Advanced-tutorial#entity-field-caching|Entity field caching]] located in the [[Advanced-tutorial|Advanced tutorial]] for more information.
+It's highly recommended that you read the section [[Advanced-tutorial#entity-field-caching|Entity field caching]] located in the [[Advanced-tutorial|Advanced tutorial]] for more information about the Entity objects.
 
 <blockquote>
 '''Info:'''<p>
