@@ -100,6 +100,7 @@ Before redefining any class function its best to make sure their isn't a conveni
 ==SgField==
 ===Variables===
 :* <code>obj</code> <b>_value</b><p>Stores the fields value</p>
+:* <code>obj</code> <b>_widget</b><p>Stores the Entities widget</p>
 
 ===Tips===
 :* If the fields value is mutable such as a list or dict, override [[SgField._Value()]] so that it returns a copy instead of the raw fields value. 
