@@ -2,8 +2,12 @@
 This tutorial discusses more advanced topics as well as a few best practices for getting the most out of the ShotgunORM
 
 ==SgConnection==
-===Entity caching===
-Shotgun connections by default cache the values of Entity fields.  To understand caching it helps to also know how Entities work with Python and garbage collection
+===Entity field caching===
+When an Entity retrieves field values from the Shotgun database the values are stored in a cache that is specific to the Entities connection object.  The cache is updated when Entities fall out of scope and are garbage collected by Python.  When the ShotgunORM references the Entity again the cached field values will be used to populate the Entity instead of pulling directly from Shotgun.
+
+Field caching can be beneficial in certain circumstances and not so in others which is why the ShotgunORM allows you to control connection caching.
+
+To understand field caching it helps to also know how Entities work with Python and garbage collection
 
 ====ORM and Python====
 =====Singletons=====
@@ -29,24 +33,30 @@ result: 140469910666960
 ```
 
 =====Garbage collection=====
-When Python garbage collects an Entity object the Entity instructs the connection to cache all its <b>unmodified</b> field values.  Fields that contain user modifications are not cacheable.  The next time the connection creates the Entity object any previously cached field values are retrieved and the fields of the Entity object are restored to the cached data.
+When Python garbage collects an Entity object the Entity instructs the connection to cache all its <b>unmodified</b> field values.  Fields that contain user modifications are not cacheable (This may change at a later date or become configurable with connections).  The next time the connection creates the Entity object any previously cached field values are retrieved and the fields of the Entity object are restored to the cached data.
 
 
 ====Enable / Disable Entity caching====
-Disabling Entity caching prevents Entities from caching field values when being garbage collected.  Thus the next time the Entity is created it will be forced to retrieve its field values from Shotgun.
+Enabling caching allows Entities to store fetched field values in their connections cache when they are garbage collected by Python.
+
+```python
+connection = ShotgunORM.SgConnection(SERVER_URL, SCRIPT_LOGIN, SCRIPT_KEY)
+
+# Enable
+connection.enableCaching()
+```
+
+Disabling caching prevents Entities from caching field values when being garbage collected.  Thus the next time the Entity is created it will be forced to retrieve its field values from Shotgun.
 
 ```python
 connection = ShotgunORM.SgConnection(SERVER_URL, SCRIPT_LOGIN, SCRIPT_KEY)
 
 # Disable
 connection.disableCaching()
-
-# Enable
-connection.enableCaching()
 ```
 
 ====Delete Entity cache====
-Deleting a connections Entity cache is achieved by calling the connections [[SgConnection.clearCache()]] function.  It is possible to only clear a sub-set of Entity types from the cache by passing a list of Entity types.
+Deleting a connections Entity field cache is achieved by calling the connections [[SgConnection.clearCache()]] function.  It is possible to specify select sub-set of Entity types which should have their cache cleared by passing a list of Entity types.
 
 ```python
 # Clear all Entity caches
