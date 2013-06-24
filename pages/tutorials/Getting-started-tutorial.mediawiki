@@ -104,6 +104,10 @@ print someRandomAsset
 result: <Shotgun.Project.Asset(id:1337)>
 ```
 
+While an Entity exists in Python it is a singleton object.  If two fields point to the same Entity the object returned will be the same.
+
+It's highly recommended that you read the section [[Advanced-tutorial#entity-field-caching|Entity field caching]] located in the [[Advanced-tutorial|Advanced tutorial]] for more information.
+
 <blockquote>
 '''Info:'''<p>
 The repr for SgEntity objects displays wether the Entity is specific to a project or is a global Entity.  When the repr string begins with "Shotgun.Project." you know the Entity is specific to a project.  When it only begins with "Shotgun." its a global Entity.</p>
