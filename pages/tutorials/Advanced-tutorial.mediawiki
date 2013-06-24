@@ -66,6 +66,10 @@ connection.clearCache()
 connection.clearCache(['Shot', 'Asset'])
 ```
 
+<blockquote>
+'''Tip:'''
+You do not have to delete the connections cache when you disable caching, the cache is deleted automatically by the disable call.
+</blockquote>
 
 ===Connection specific classes===
 Registering an Entity class in the ShotgunORM affects all connections so how do you go about registering a set of Entity classes to use for a single [[SgConnection]]?
