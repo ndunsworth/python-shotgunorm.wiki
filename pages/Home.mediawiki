@@ -1,7 +1,7 @@
 __NOTOC__
-The ShotgunORM Python library is an object relational mapping package for Shotgun Software's Shotgun web database.
+[[/images/shotgunorm_terminal.png|align=center]]
 
-[[/images/shotgunorm_terminal.png]]
+The ShotgunORM Python library is an object relational mapping package for Shotgun Software's Shotgun web database.
 
 ==Features==
 * Object oriented
