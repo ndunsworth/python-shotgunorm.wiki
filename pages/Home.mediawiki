@@ -33,4 +33,3 @@ Install ShotgunORM directory into your Python path.
 :* [[Configuring the ShotgunORM library]]
 ====API====
 :* [[Extending-classes|Extending classes]]
-:* [[Overview API documentation]] (For more in-depth API documention see the Epydoc files in the "./src/ShotgunORM/docs" directory)
