@@ -253,39 +253,48 @@ result: {'conditions': [{'conditions': [{'path': 'id',
 ShotgunORM.printSerializable(data)
 
 result: {
-  'conditions': [
+  logical_operator: 'or',
+  conditions: [
     {
-      'conditions': [
+      logical_operator: 'and',
+      conditions: [
         {
-          'path': 'id',
-          'relation': 'is_not',
-          'values': [10]
+          values: [
+            10
+          ],
+          path: 'id',
+          relation: 'is_not'
         },
         {
-          'path': 'code',
-          'relation': 'contains',
-          'values': ['building']
+          values: [
+            'building'
+          ],
+          path: 'code',
+          relation: 'contains'
         }
-      ],
-      'logical_operator': 'and'
+      ]
     },
     {
-      'conditions': [
+      logical_operator: 'and',
+      conditions: [
         {
-          'path': 'id',
-          'relation': 'between',
-          'values': [100, 200]
+          values: [
+            100,
+            200
+          ],
+          path: 'id',
+          relation: 'between'
         },
         {
-          'path': 'code',
-          'relation': 'contains',
-          'values': ['misc']
+          values: [
+            'misc'
+          ],
+          path: 'code',
+          relation: 'contains'
         }
-      ],
-      'logical_operator': 'and'
+      ]
     }
-  ],
- 'logical_operator': 'or'
+  ]
 }
 
 # Instead of printing just convert the data into a string.
