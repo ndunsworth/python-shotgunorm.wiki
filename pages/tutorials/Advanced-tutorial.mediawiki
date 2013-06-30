@@ -240,57 +240,64 @@ data = SOME SERIALIZED DATA
 pprint(data)
 
 result: {'conditions': [{'conditions': [{'path': 'id',
-     'relation': 'is_not',
-     'values': [10]},
-    {'path': 'code', 'relation': 'contains', 'values': ['building']}],
-   'logical_operator': 'and'},
-  {'conditions': [{'path': 'id', 'relation': 'between', 'values': [100, 200]},
-    {'path': 'code', 'relation': 'contains', 'values': ['misc']}],
-   'logical_operator': 'and'}],
+                                 'relation': 'is_not',
+                                 'values': [10]},
+                                {'path': 'code',
+                                 'relation': 'contains',
+                                 'values': ['building']}],
+                 'logical_operator': 'and'},
+                {'conditions': [{'path': 'id',
+                                 'relation': 'between',
+                                 'values': [100, 200]},
+                                {'path': 'code',
+                                 'relation': 'contains',
+                                 'values': ['misc']}],
+                 'logical_operator': 'and'}],
  'logical_operator': 'or'}
+
 
 # ShotgunORM print representation of the data.
 ShotgunORM.printSerializable(data)
 
 result: {
-  logical_operator: 'or',
-  conditions: [
+  'logical_operator': 'or',
+  'conditions': [
     {
-      logical_operator: 'and',
-      conditions: [
+      'logical_operator': 'and',
+      'conditions': [
         {
-          values: [
+          'values': [
             10
           ],
-          path: 'id',
-          relation: 'is_not'
+          'path': 'id',
+          'relation': 'is_not'
         },
         {
-          values: [
+          'values': [
             'building'
           ],
-          path: 'code',
-          relation: 'contains'
+          'path': 'code',
+          'relation': 'contains'
         }
       ]
     },
     {
-      logical_operator: 'and',
-      conditions: [
+      'logical_operator': 'and',
+      'conditions': [
         {
-          values: [
+          'values': [
             100,
             200
           ],
-          path: 'id',
-          relation: 'between'
+          'path': 'id',
+          'relation': 'between'
         },
         {
-          values: [
+          'values': [
             'misc'
           ],
-          path: 'code',
-          relation: 'contains'
+          'path': 'code',
+          'relation': 'contains'
         }
       ]
     }
