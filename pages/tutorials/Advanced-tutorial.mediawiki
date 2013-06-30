@@ -227,3 +227,67 @@ user = sg.searchOne('HumanUser', 'name == "Mr Perfect"')
 
 values = user.valuesSg(['name', 'id', 'projects'])
 ```
+
+==Misc==
+===Printing serializable objects===
+Included in the ShotgunORM is a function for printing serializable data such as nested lists and dictionaries.
+
+```python
+
+data = SOME SERIALIZED DATA
+
+# Pretty print representation of the data.
+pprint(data)
+
+result: {'conditions': [{'conditions': [{'path': 'id',
+     'relation': 'is_not',
+     'values': [10]},
+    {'path': 'code', 'relation': 'contains', 'values': ['building']}],
+   'logical_operator': 'and'},
+  {'conditions': [{'path': 'id', 'relation': 'between', 'values': [100, 200]},
+    {'path': 'code', 'relation': 'contains', 'values': ['misc']}],
+   'logical_operator': 'and'}],
+ 'logical_operator': 'or'}
+
+# ShotgunORM print representation of the data.
+ShotgunORM.printSerializable(data)
+
+result: {
+  'conditions': [
+    {
+      'conditions': [
+        {
+          'path': 'id',
+          'relation': 'is_not',
+          'values': [10]
+        },
+        {
+          'path': 'code',
+          'relation': 'contains',
+          'values': ['building']
+        }
+      ],
+      'logical_operator': 'and'
+    },
+    {
+      'conditions': [
+        {
+          'path': 'id',
+          'relation': 'between',
+          'values': [100, 200]
+        },
+        {
+          'path': 'code',
+          'relation': 'contains',
+          'values': ['misc']
+        }
+      ],
+      'logical_operator': 'and'
+    }
+  ],
+ 'logical_operator': 'or'
+}
+
+# Instead of printing just convert the data into a string.
+formattedString = ShotgunORM.formatSerializable(data)
+```
