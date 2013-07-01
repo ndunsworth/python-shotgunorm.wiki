@@ -71,43 +71,6 @@ connection.clearCache(['Shot', 'Asset'])
 You do not have to delete the connections cache when you disable caching, the cache is deleted automatically by the disable call.
 </blockquote>
 
-===Connection specific classes===
-Registering an Entity class in the ShotgunORM affects all connections so how do you go about registering a set of Entity classes to use for a single [[SgConnection]]?
-
-To use connection specific Entity classes you manually create a class factory ([[SgEntityClassFactory]]) and pass it to the constructor of the connection.
-
-
-
-```python
-
-class CustomAsset(ShotgunORM.SgEntity):
-  '''
-  Custom Asset Entity class used by uber connection.
-  '''
-
-  ...
-
-
-class CustomVersion(ShotgunORM.SgEntity):
-  '''
-  Custom Version Entity class used by uber connection.
-  '''
-
-  ...
-
-# Create a dict and for each Entity type create a key and set the value to the class.
-conClasses = {
-  'Asset': CustomAsset,
-  'Version': CustomVersion
-}
-
-# Create the factory and specify its custom Entities.
-customFactory = ShotgunORM.SgEntityClassFactory.createFactory('customFactory', conClasses)
-
-# Create the connection and tell it to use the custom configured factory.
-connection = ShotgunORM.SgConnection(SERVER_URL, SCRIPT_LOGIN, SCRIPT_KEY, sgClassFactory=customFactory)
-```
-
 ==SgSchema==
 ===Export a connection schema to an XML===
 Exporting a connections schema to an XML file is fairly easy.
