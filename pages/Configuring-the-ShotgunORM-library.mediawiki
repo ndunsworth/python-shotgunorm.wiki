@@ -124,7 +124,6 @@ The list of available loggers is.
 * LoggerQueryEngine
 * LoggerSchema
 * LoggerScriptEngine
-* LoggerSession
 
 By default ShotgunORM loggers look for an environmental variable that will trigger them to set their level to DEBUG.
 
