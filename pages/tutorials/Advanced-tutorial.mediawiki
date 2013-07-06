@@ -202,7 +202,7 @@ data = SOME SERIALIZED DATA
 # Pretty print representation of the data.
 pprint(data)
 
-result: {'conditions': [{'conditions': [{'path': 'id',
+result: """{'conditions': [{'conditions': [{'path': 'id',
                                  'relation': 'is_not',
                                  'values': [10]},
                                 {'path': 'code',
@@ -216,13 +216,13 @@ result: {'conditions': [{'conditions': [{'path': 'id',
                                  'relation': 'contains',
                                  'values': ['misc']}],
                  'logical_operator': 'and'}],
- 'logical_operator': 'or'}
+ 'logical_operator': 'or'}"""
 
 
 # ShotgunORM print representation of the data.
 ShotgunORM.printSerializable(data)
 
-result: {
+result: """{
   'logical_operator': 'or',
   'conditions': [
     {
@@ -265,7 +265,7 @@ result: {
       ]
     }
   ]
-}
+}"""
 
 # Instead of printing just convert the data into a string.
 formattedString = ShotgunORM.formatSerializable(data)
