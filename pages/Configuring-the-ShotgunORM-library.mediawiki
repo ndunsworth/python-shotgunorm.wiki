@@ -7,9 +7,19 @@ Local modifications should be placed at the end of the file and it is also sugge
 
 This is the name of your local install of the official Shotgun Software Python API.
 
+<code>bool</code> <b>DISABLE_FIELD_VALIDATE_ON_SET_VALUE</b>
+
+Setting this to True will prevent fields from validating their value from Shotgun when [[SgField.setValue()]] is called.
+
+Whenever a field is modified it first validates itself.  Part of the validation process is to pull the fields value from Shotgun if it has not done so previously.  When a field is valid and instructed to change its value the new value is compared to its current value and if both are the same then the field will not flag itself as having a commit update.
+
+Setting [[DISABLE_FIELD_VALIDATE_ON_SET_VALUE]] to True will in instances that a field has yet to query Shotgun for its value and is modified with [[SgField.setValue()]] always mark the field as having a commit even if the new value is the same as in the Shotgun database.
+
 <code>bool</code> <b>ENABLE_FIELD_QUERY_PROFILING</b>
 
 Setting this to True will enable field query profiling.  This allows you to run Python code which utilizes the ShotgunORM and afterwards inspect the fields that were queried so you can create a query field template.
+
+The default value of this config option is False.
 
 ==Registering your own class to use for Entities==
 To use your own custom classes for Entities you must register the class with the ShotgunORM.
@@ -175,6 +185,7 @@ The name of the environmental variable that each logger looks for follows the fo
 ################################################################################
 
 __all__ = [
+  'DISABLE_FIELD_VALIDATE_ON_SET_VALUE',
   'ENABLE_FIELD_QUERY_PROFILING',
   'SHOTGUNAPI_NAME'
 ]
@@ -192,6 +203,22 @@ import ShotgunORM
 ################################################################################
 
 SHOTGUNAPI_NAME = 'shotgun_api3'
+
+################################################################################
+#
+# Disables the action of fields validating when being set to a new value.
+#
+# Fields validate before being set to a new value, this means if the field has
+# not pulled its value from Shotgun then a db query will be run.  The main point
+# of this is for fields to not be flagged as having an update when the new value
+# is already the current Shotgun database value.
+#
+# If you wish to never check the new value against the database then set this
+# config variable to True.
+#
+################################################################################
+
+DISABLE_FIELD_VALIDATE_ON_SET_VALUE = False
 
 ################################################################################
 #
@@ -399,9 +426,6 @@ ShotgunORM.SgSchema.registerDefaultQueryFields(
   sgEntityType='Note',
   sgQueryTemplates=['default'],
   sgFields=[
-    'addressings_cc',
-    'addressings_to',
-    'attachments',
     'content',
     'created_at',
     'created_by',
@@ -409,7 +433,6 @@ ShotgunORM.SgSchema.registerDefaultQueryFields(
     'project',
     'replies',
     'reply_content',
-    'sg_note_type',
     'subject',
     'tasks',
     'user'
