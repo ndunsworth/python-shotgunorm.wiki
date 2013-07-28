@@ -145,6 +145,147 @@ The [[SgVersion.otherVersions()]] function uses the values of the version Entiti
 
 In the event the fields have not yet completed the background pull when they are asked for their values the fields will simply cause the [[SgVersion.otherVersions()]] function to wait until the process has completed.
 
+===Entity schema info object===
+When the schema for a Shotgun database is built an object is created for each Entity type that represents the Entity's schema information.  The Entity schema info object is an instance of the [[SgEntityInfo]] class.
+
+The Entity info object contains a list of all the fields that the Entity contains and the schema information for the fields.  The schema information for a field is represented by an instance of the [[SgFieldInfo]] class.
+
+Entity info objects can be retrieved from a connections [[SgSchema]] or directly from an Entity object.
+
+```python
+
+
+################################################################################
+#
+# Get all the Entity info objects of the schema
+#
+################################################################################
+
+allEntityInfos = myConnection.schema().entityInfos()
+
+print allEntityInfos
+
+result: {
+  'Playlist': <SgEntityInfo("Playlist")>,
+  'AssetSceneConnection': <SgEntityInfo("AssetSceneConnection")>,
+  'Group': <SgEntityInfo("Group")>,
+  'Note': <SgEntityInfo("Note")>,
+  'TaskDependency': <SgEntityInfo("TaskDependency")>,
+  'PageHit': <SgEntityInfo("PageHit")>,
+  'ActionMenuItem': <SgEntityInfo("ActionMenuItem")>,
+  'Attachment': <SgEntityInfo("Attachment")>,
+  'Reply': <SgEntityInfo("Reply")>,
+  'Department': <SgEntityInfo("Department")>,
+  'AssetMocapTakeConnection': <SgEntityInfo("AssetMocapTakeConnection")>,
+  'PlaylistVersionConnection': <SgEntityInfo("PlaylistVersionConnection")>,
+  'Booking': <SgEntityInfo("Booking")>,
+  'CutVersionConnection': <SgEntityInfo("CutVersionConnection")>,
+  'CameraMocapTakeConnection': <SgEntityInfo("CameraMocapTakeConnection")>,
+  'AssetElementConnection': <SgEntityInfo("AssetElementConnection")>,
+  'AssetSequenceConnection': <SgEntityInfo("AssetSequenceConnection")>,
+  'RevisionRevisionConnection': <SgEntityInfo("RevisionRevisionConnection")>,
+  'Asset': <SgEntityInfo("Asset")>,
+  'MocapTakeRangeShotConnection': <SgEntityInfo("MocapTakeRangeShotConnection")>,
+  'TimeLog': <SgEntityInfo("TimeLog")>,
+  'Step': <SgEntityInfo("Step")>,
+  'AssetBlendshapeConnection': <SgEntityInfo("AssetBlendshapeConnection")>,
+  'Phase': <SgEntityInfo("Phase")>,
+  'Ticket': <SgEntityInfo("Ticket")>,
+  'AssetShotConnection': <SgEntityInfo("AssetShotConnection")>,
+  'Banner': <SgEntityInfo("Banner")>,
+  'TicketTicketConnection': <SgEntityInfo("TicketTicketConnection")>,
+  'Icon': <SgEntityInfo("Icon")>,
+  'PageSetting': <SgEntityInfo("PageSetting")>,
+  'Status': <SgEntityInfo("Status")>,
+  'Task': <SgEntityInfo("Task")>,
+  'ApiUser': <SgEntityInfo("ApiUser")>,
+  'ProjectUserConnection': <SgEntityInfo("ProjectUserConnection")>,
+  'AppWelcome': <SgEntityInfo("AppWelcome")>,
+  'ShotShotConnection': <SgEntityInfo("ShotShotConnection")>,
+  'PerformerRoutineConnection': <SgEntityInfo("PerformerRoutineConnection")>,
+  'GroupUserConnection': <SgEntityInfo("GroupUserConnection")>,
+  'Project': <SgEntityInfo("Project")>,
+  'LocalStorage': <SgEntityInfo("LocalStorage")>,
+  'TaskTemplate': <SgEntityInfo("TaskTemplate")>,
+  'RevisionTicketConnection': <SgEntityInfo("RevisionTicketConnection")>,
+  'PerformerShootDayConnection': <SgEntityInfo("PerformerShootDayConnection")>,
+  'LaunchSceneConnection': <SgEntityInfo("LaunchSceneConnection")>,
+  'HumanUser': <SgEntityInfo("HumanUser")>,
+  'ReleaseTicketConnection': <SgEntityInfo("ReleaseTicketConnection")>,
+  'Page': <SgEntityInfo("Page")>,
+  'ShootDaySceneConnection': <SgEntityInfo("ShootDaySceneConnection")>,
+  'EventLogEntry': <SgEntityInfo("EventLogEntry")>,
+  'Shot': <SgEntityInfo("Shot")>,
+  'PhysicalAssetMocapTakeConnection': <SgEntityInfo("PhysicalAssetMocapTakeConnection")>,
+  'Sequence': <SgEntityInfo("Sequence")>,
+  'BannerUserConnection': <SgEntityInfo("BannerUserConnection")>,
+  'AssetAssetConnection': <SgEntityInfo("AssetAssetConnection")>,
+  'Version': <SgEntityInfo("Version")>,
+  'ElementShotConnection': <SgEntityInfo("ElementShotConnection")>,
+  'PermissionRuleSet': <SgEntityInfo("PermissionRuleSet")>,
+  'PerformerMocapTakeConnection': <SgEntityInfo("PerformerMocapTakeConnection")>,
+  'AssetShootDayConnection': <SgEntityInfo("AssetShootDayConnection")>,
+  'AppWelcomeUserConnection': <SgEntityInfo("AppWelcomeUserConnection")>,
+  'LaunchShotConnection': <SgEntityInfo("LaunchShotConnection")>
+}
+
+################################################################################
+#
+# Query a specific Entity type for its schema information.
+#
+################################################################################
+
+assetInfo = myConnection.schema().entityInfo('Asset')
+
+assetFieldInfos = assetInfo.fieldInfos()
+
+print assetFieldInfos
+
+result: {
+  'open_notes_count': <ShotgunORM.SgField.SgFieldInfo name:"open_notes_count", label:"Open Notes Count", valueTypes:None>,
+  'tasks': <ShotgunORM.SgField.SgFieldInfo name:"tasks", label:"Tasks", valueTypes:['Task']>,
+  'updated_by': <ShotgunORM.SgField.SgFieldInfo name:"updated_by", label:"Updated by", valueTypes:['HumanUser', 'ApiUser']>,
+  'mocap_takes': <ShotgunORM.SgField.SgFieldInfo name:"mocap_takes", label:"Mocap Takes", valueTypes:['MocapTake']>,
+  'sg_versions': <ShotgunORM.SgField.SgFieldInfo name:"sg_versions", label:"Versions", valueTypes:None>,
+  'image': <ShotgunORM.SgField.SgFieldInfo name:"image", label:"Thumbnail", valueTypes:None>,
+  'updated_at': <ShotgunORM.SgField.SgFieldInfo name:"updated_at", label:"Date Updated", valueTypes:None>,
+  'code': <ShotgunORM.SgField.SgFieldInfo name:"code", label:"Asset Name", valueTypes:None>,
+  'sequences': <ShotgunORM.SgField.SgFieldInfo name:"sequences", label:"Sequences", valueTypes:['Sequence']>,
+  'cached_display_name': <ShotgunORM.SgField.SgFieldInfo name:"cached_display_name", label:"Cached Display Name", valueTypes:None>,
+  'assets': <ShotgunORM.SgField.SgFieldInfo name:"assets", label:"Sub Assets", valueTypes:['Asset']>,
+  'id': <ShotgunORM.SgField.SgFieldInfo name:"id", label:"Id", valueTypes:None>,
+  'description': <ShotgunORM.SgField.SgFieldInfo name:"description", label:"Description", valueTypes:None>,
+  'sg_asset_type': <ShotgunORM.SgField.SgFieldInfo name:"sg_asset_type", label:"Type", valueTypes:None>,
+  'open_notes': <ShotgunORM.SgField.SgFieldInfo name:"open_notes", label:"Open Notes", valueTypes:['Note']>,
+  'addressings_cc': <ShotgunORM.SgField.SgFieldInfo name:"addressings_cc", label:"Cc", valueTypes:['Group', 'HumanUser']>,
+  'notes': <ShotgunORM.SgField.SgFieldInfo name:"notes", label:"Notes", valueTypes:['Note']>,
+  'task_template': <ShotgunORM.SgField.SgFieldInfo name:"task_template", label:"Task Template", valueTypes:['TaskTemplate']>,
+  'created_by': <ShotgunORM.SgField.SgFieldInfo name:"created_by", label:"Created by", valueTypes:['HumanUser', 'ApiUser']>,
+  'project': <ShotgunORM.SgField.SgFieldInfo name:"project", label:"Project", valueTypes:['Project']>,
+  'filmstrip_image': <ShotgunORM.SgField.SgFieldInfo name:"filmstrip_image", label:"Filmstrip Thumbnail", valueTypes:None>,
+  'shoot_days': <ShotgunORM.SgField.SgFieldInfo name:"shoot_days", label:"Shoot Days", valueTypes:['ShootDay']>,
+  'parents': <ShotgunORM.SgField.SgFieldInfo name:"parents", label:"Parent Assets", valueTypes:['Asset']>,
+  'shots': <ShotgunORM.SgField.SgFieldInfo name:"shots", label:"Shots", valueTypes:['Shot']>,
+  'sg_status_list': <ShotgunORM.SgField.SgFieldInfo name:"sg_status_list", label:"Status", valueTypes:None>,
+  'tag_list': <ShotgunORM.SgField.SgFieldInfo name:"tag_list", label:"Tags", valueTypes:['Tag']>,
+  'created_at': <ShotgunORM.SgField.SgFieldInfo name:"created_at", label:"Date Created", valueTypes:None>
+}
+
+################################################################################
+#
+# Retrieve the Entity info from an already existing Entity
+#
+################################################################################
+
+someRandomAsset = sg.findOne('Asset', [])
+
+assetInfo = someRandomAsset.info()
+
+print assetInfo
+
+result: <SgEntityInfo("Asset")>
+```
+
 ===View Entities web page===
 The SgEntity class contains a function that returns an Entities Shotgun url [[SgEntity.webUrl()]].  By default the function only returns the url string of the Entity.  When you pass the function a single argument that is a bool of True it will open the Entities url in the operating systems default web-browser.
 
