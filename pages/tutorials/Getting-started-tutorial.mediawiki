@@ -82,6 +82,43 @@ someRandomAsset = connection.searchOne('Asset', 'id != 420')
 For more information on the ShotgunORM search syntax refer to the [[ShotgunORM search syntax]] wiki page.
 </blockquote>
 
+===Async searching===
+The ShotgunORM can perform searches asynchronously allowing code to continue executing while the search is performed.
+
+====Methods====
+* [[SgConnection.findAsync()]]
+* [[SgConnection.findOneAsync()]]
+* [[SgConnection.searchAsync()]]
+* [[SgConnection.searchOneAsync()]]
+
+The async functions return a single [[SgAsyncSearchResult]] object instead of the usual [[SgEntity]] or list of [[SgEntity]] objects.
+
+The [[SgAsyncSearchResult]] can be tested if the search has completed by calling the [[SgAsyncSearchResult.isReady()]] method.
+
+To retrieve the value simply call the [[SgAsyncSearchResult.value()]] method.  If the search has not yet completed then calling this function will block until it has.
+
+```python
+import ShotgunORM
+
+SERVER_URL = 'https://leetstudios.shotgunstudio.com'
+SCRIPT_LOGIN = 'uber_script'
+SCRIPT_KEY = 'bf8522eb4fc16a2b5bdf5ae8fc235e8439f3eadb'
+
+connection = ShotgunORM.SgConnection(SERVER_URL, SCRIPT_LOGIN, SCRIPT_KEY)
+
+users = connection.findAsync('HumanUser', [])
+
+# Perform some operations
+
+if not users.isReady():
+  # Do some more stuff while waiting
+  pass
+
+# Nothing left to do so either block or the search should be completed
+
+users = users.value()
+```
+
 ==Interacting with an Entity==
 Once a search has successfully returned results from Shotgun its time to interact with the data.
 
