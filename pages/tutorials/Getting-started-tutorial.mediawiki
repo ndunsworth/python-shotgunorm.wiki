@@ -93,7 +93,10 @@ The ShotgunORM can perform searches asynchronously allowing code to continue exe
 
 The async functions return a single [[SgAsyncSearchResult]] object instead of the usual [[SgEntity]] or list of [[SgEntity]] objects.
 
+<blockquote>
+'''Info:'''
 The [[SgAsyncSearchResult]] can be tested if the search has completed by calling the [[SgAsyncSearchResult.isReady()]] method.
+</blockquote>
 
 To retrieve the value simply call the [[SgAsyncSearchResult.value()]] method.  If the search has not yet completed then calling this function will block until it has.
 
