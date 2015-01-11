@@ -57,7 +57,7 @@ someRandomAsset = connection.findOne('Asset', [ ['id', 'is_not', 420] ])
 
 <blockquote>
 '''Info:'''
-For more information on the official Shotgun Software Python API search syntax refer to [https://github.com/shotgunsoftware/python-api/wiki/Reference%3A-Filter-Syntax Reference: Filter Syntax].
+<p>For more information on the official Shotgun Software Python API search syntax refer to [https://github.com/shotgunsoftware/python-api/wiki/Reference%3A-Filter-Syntax Reference: Filter Syntax].</p>
 </blockquote>
 
 ====ShotgunORM method====
@@ -79,23 +79,24 @@ someRandomAsset = connection.searchOne('Asset', 'id != 420')
 
 <blockquote>
 '''Info:'''
-For more information on the ShotgunORM search syntax refer to the [[ShotgunORM search syntax]] wiki page.
+<p>For more information on the ShotgunORM search syntax refer to the [[ShotgunORM search syntax]] wiki page.</p>
 </blockquote>
 
 ===Async searching===
 The ShotgunORM can perform searches asynchronously allowing code to continue executing while the search is performed.
 
-====Methods====
-* [[SgConnection.findAsync()]]
-* [[SgConnection.findOneAsync()]]
-* [[SgConnection.searchAsync()]]
-* [[SgConnection.searchOneAsync()]]
+'''Methods'''
 
-The async functions return a single [[SgAsyncSearchResult]] object instead of the usual [[SgEntity]] or list of [[SgEntity]] objects.
+* [[SgConnection.findAsync]]
+* [[SgConnection.findOneAsync]]
+* [[SgConnection.searchAsync]]
+* [[SgConnection.searchOneAsync]]
+
+<p>The async functions return a single [[SgAsyncSearchResult]] object instead of the usual [[SgEntity]] or list of [[SgEntity]] objects.</p>
 
 <blockquote>
-'''Info:'''
-The [[SgAsyncSearchResult]] can be tested if the search has completed by calling the [[SgAsyncSearchResult.isReady()]] method.
+'''Tip:'''
+<p>The [[SgAsyncSearchResult]] can be tested if the search has completed by calling the [[SgAsyncSearchResult.isReady()]] method.</p>
 </blockquote>
 
 To retrieve the value simply call the [[SgAsyncSearchResult.value()]] method.  If the search has not yet completed then calling this function will block until it has.
@@ -149,8 +150,8 @@ While an Entity exists in Python it is a singleton object.  If two fields point 
 It's highly recommended that you read the section [[Advanced-tutorial#entity-field-caching|Entity field caching]] located in the [[Advanced-tutorial|Advanced tutorial]] for more information about the Entity objects.
 
 <blockquote>
-'''Info:'''<p>
-The repr for SgEntity objects displays wether the Entity is specific to a project or is a global Entity.  When the repr string begins with "Shotgun.Project." you know the Entity is specific to a project.  When it only begins with "Shotgun." its a global Entity.</p>
+'''Info:'''
+<p>The repr for SgEntity objects displays wether the Entity is specific to a project or is a global Entity.  When the repr string begins with "Shotgun.Project." you know the Entity is specific to a project.  When it only begins with "Shotgun." its a global Entity.</p>
 </blockquote>
 
 ===Fields===
@@ -318,7 +319,7 @@ If you would like the raw Shotgun formatted batch blob of the Entity you can cal
 
 <blockquote>
 '''Tip:'''
-You can specify a specific range of fields to commit by passing a list of field names to the <i>SgEntity.commit()</i> function
+<p>You can specify a specific range of fields to commit by passing a list of field names to the <i>SgEntity.commit()</i> function</p>
 </blockquote>
 
 ===Reverting modifications===
@@ -348,7 +349,7 @@ result: 'original value'
 
 <blockquote>
 '''Tip:'''
-You can specify a specific range of fields to revert by passing a list of field names to the <i>SgEntity.revert()</i> function
+<p>You can specify a specific range of fields to revert by passing a list of field names to the <i>SgEntity.revert()</i> function</p>
 </blockquote>
 
 ===Syncing with Shotgun===
