@@ -21,6 +21,11 @@ Setting this to True will enable field query profiling.  This allows you to run 
 
 The default value of this config option is False.
 
+==Environment variables==
+<b>PY_SHOTGUNORM_CACHE_DIR</b>
+
+When set to a directory that exists Shotgun schema caches will be searched for in this directory.
+
 ==Registering your own class to use for Entities==
 To use your own custom classes for Entities you must register the class with the ShotgunORM.
 
