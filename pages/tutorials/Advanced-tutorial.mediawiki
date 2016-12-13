@@ -314,7 +314,23 @@ phases = proj.field('phases').value(
   }
 )
 ```
+===Multi-Entity field append/remove===
+You can add additional Entities to a multi-entity field without having to first retrieve the current value.
 
+To append/remove from a multi-entity field you simply retrieve the field object and then use one of two methods, "add/remove".
+
+```python
+user = sg.currentUser()
+proj = sg.searchOne('Project', 'name == "FOO"')
+
+user.field('projects').add(proj)
+
+user.commit()
+
+user.field('projects').remove(proj)
+
+user.commit()
+```
 ===Directly query Shotgun value===
 Should the need arise to get a fields value directly from Shotgun the SgField class contains a convenience function [[SgField.valueSg()]].
 
